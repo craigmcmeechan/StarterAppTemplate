@@ -7,17 +7,17 @@
 
 ## Context
 
-The template needs a backend. The frontend is Next.js, which *can* host server logic via route handlers and Server Actions, but a template that includes a dedicated API service and a database gives a clearer separation of concerns and a more realistic full-stack starting point.
+The template needs a backend. The frontend is Next.js, which _can_ host server logic via route handlers and Server Actions, but a template that includes a dedicated API service and a database gives a clearer separation of concerns and a more realistic full-stack starting point.
 
 ## Decision
 
 Provide a **standalone Node.js API service in `apps/api`** backed by a **relational database (Postgres)** accessed through an **ORM**. The API shares request/response contracts with the frontend via `@starter/types`.
 
-The *architecture* is locked; the specific framework, ORM, and database are recommended defaults to confirm per project:
+The _architecture_ is locked; the specific framework, ORM, and database are recommended defaults to confirm per project:
 
-- **Web framework:** Hono *(alternative: Fastify)*.
-- **ORM:** Prisma *(alternative: Drizzle)*.
-- **Database:** Postgres *(alternative: MySQL / SQLite for local-only)*.
+- **Web framework:** Hono _(alternative: Fastify)_.
+- **ORM:** Prisma _(alternative: Drizzle)_.
+- **Database:** Postgres _(alternative: MySQL / SQLite for local-only)_.
 
 ## Consequences
 

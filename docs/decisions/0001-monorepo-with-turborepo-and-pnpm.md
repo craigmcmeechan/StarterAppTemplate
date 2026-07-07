@@ -12,7 +12,7 @@ Two broad options:
 1. **Polyrepo** — a separate repository per app and per shared library, published to a registry and versioned independently.
 2. **Monorepo** — one repository containing all apps and packages, managed together with a workspace-aware toolchain.
 
-Given the goal of a *starter template* with shared UI, shared types, and shared config consumed by both a frontend and a backend, a monorepo keeps related code together, makes refactoring across boundaries a single commit, and avoids publishing internal packages just to share them.
+Given the goal of a _starter template_ with shared UI, shared types, and shared config consumed by both a frontend and a backend, a monorepo keeps related code together, makes refactoring across boundaries a single commit, and avoids publishing internal packages just to share them.
 
 If a monorepo, the toolchain choices that matter are the package manager and the task runner.
 

@@ -6,10 +6,10 @@ This document defines the two spec formats, the registry, the renderer, data bin
 
 ## Two specs, not one
 
-| Spec | Lives in | Describes | Consumed by |
-| --- | --- | --- | --- |
+| Spec                | Lives in                                     | Describes                                                                                      | Consumed by                          |
+| ------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------ |
 | **`ComponentSpec`** | co-located with each component (`*.spec.ts`) | The contract of one component: props schema, slots, events, defaults, theme keys, registry id. | Registry, Storybook docs, docs site. |
-| **`PageSpec`** | defined per app screen (JSON / TS object) | A tree of component instances that compose into a screen. | The `<SchemaUI>` renderer. |
+| **`PageSpec`**      | defined per app screen (JSON / TS object)    | A tree of component instances that compose into a screen.                                      | The `<SchemaUI>` renderer.           |
 
 `@starter/ui-spec` owns the Zod schemas and inferred types for **both**.
 
@@ -95,6 +95,7 @@ export function MyPage() {
 ```
 
 Rendering algorithm (per node):
+
 1. Look up `node.component` in the registry → get the `ComponentSpec`.
 2. Validate `node.props` against the spec's `props` schema (Zod). In dev, invalid props throw with a clear message; in production, defaults are applied and invalid props are dropped.
 3. Resolve `node.slots`: for each named slot, recursively render the child node(s) and pass them to the component under that slot prop.
@@ -106,11 +107,13 @@ The renderer itself is a thin package (`@starter/ui-renderer`) depending only on
 ## Data binding & events (v1 + roadmap)
 
 **v1 (minimal, in scope):**
+
 - **Static props.** All props are literal values in the `PageSpec`.
 - **Slot composition.** Children are other nodes; the renderer composes them into named slots.
 - **Simple event handlers.** `node.on` maps event names to a small set of declarative handlers — e.g. `{ onClick: { type: 'navigate', to: '/x' } }` or `{ onClick: { type: 'emit', event: 'save' } }`. The renderer resolves these against an app-supplied handler map (navigation, app event bus, etc.). This keeps `PageSpec` declarative and serialisable — no functions in the JSON.
 
 **Roadmap (documented, not v1):**
+
 - **Data binding (`node.bind`).** Declarative bindings that resolve props from a data source — e.g. `{ bind: [{ prop: 'value', source: 'user.name' }] }` against an app-provided context/store. v1 expects the app to resolve bindings into static props before rendering; a future `bindings` extension resolves them inside the renderer.
 - **Rich event logic.** Sequences, conditions, form submissions. Kept declarative (a small DSL), never raw functions, so specs stay JSON-serialisable.
 
@@ -137,18 +140,26 @@ A login screen as a `PageSpec`:
           "props": { "action": "/api/login", "method": "post" },
           "slots": {
             "fields": [
-              { "component": "FormField",
-                "props": { "label": "Email", "name": "email", "type": "email" } },
-              { "component": "FormField",
-                "props": { "label": "Password", "name": "password", "type": "password" } }
+              {
+                "component": "FormField",
+                "props": { "label": "Email", "name": "email", "type": "email" }
+              },
+              {
+                "component": "FormField",
+                "props": { "label": "Password", "name": "password", "type": "password" }
+              }
             ],
             "actions": [
-              { "component": "Button",
+              {
+                "component": "Button",
                 "props": { "variant": "primary", "type": "submit" },
-                "slots": { "children": {
-                  "component": "Text",
-                  "props": { "value": "Sign in" }
-                } } }
+                "slots": {
+                  "children": {
+                    "component": "Text",
+                    "props": { "value": "Sign in" }
+                  }
+                }
+              }
             ]
           }
         }

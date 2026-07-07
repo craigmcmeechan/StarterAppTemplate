@@ -6,11 +6,11 @@ This document defines the structure, the contract every component must satisfy, 
 
 ## Packages
 
-| Package | Role | Depends on |
-| --- | --- | --- |
-| `@starter/theme` | Design tokens (CSS variables), global CSS/reset, `ThemeProvider` + context | — |
-| `@starter/ui-core` | Generic atomic-design components (atoms, molecules, organisms) | `@starter/theme`, `@starter/ui-spec` |
-| `@starter/ui-ribbon` | Ribbon UI (OnlyOffice-style), atomic design | `@starter/ui-core`, `@starter/theme`, `@starter/ui-spec` |
+| Package              | Role                                                                       | Depends on                                               |
+| -------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `@starter/theme`     | Design tokens (CSS variables), global CSS/reset, `ThemeProvider` + context | —                                                        |
+| `@starter/ui-core`   | Generic atomic-design components (atoms, molecules, organisms)             | `@starter/theme`, `@starter/ui-spec`                     |
+| `@starter/ui-ribbon` | Ribbon UI (OnlyOffice-style), atomic design                                | `@starter/ui-core`, `@starter/theme`, `@starter/ui-spec` |
 
 `@starter/ui-spec` (the spec schemas) and `@starter/ui-renderer` (the registry + engine) are consumed by these packages and are documented in [schema-driven-ui.md](./schema-driven-ui.md).
 
@@ -20,14 +20,15 @@ Dependency direction: `ui-ribbon` → `ui-core` → `theme`. Apps depend on all 
 
 Components are organised under four levels. The level is recorded in the component's `ComponentSpec` and dictates where it lives on disk.
 
-| Level | Folder | What goes here | Examples |
-| --- | --- | --- | --- |
-| **Atoms** | `src/atoms/` | Smallest building blocks; a single responsibility; not composed of other components (only of HTML primitives). | `Button`, `Icon`, `Input`, `Label`, `Badge` |
-| **Molecules** | `src/molecules/` | Compositions of 2+ atoms that form a distinct unit. | `FormField`, `SearchBar`, `MenuItem` |
-| **Organisms** | `src/organisms/` | Sections of UI made of molecules/atoms; often hold state or data. | `DataTable`, `Dialog`, `Toolbar`, `Ribbon` |
-| **Templates** | `src/templates/` | Layouts that place organisms/molecules into structure without concrete content. | `PageLayout`, `SplitPane` |
+| Level         | Folder           | What goes here                                                                                                 | Examples                                    |
+| ------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| **Atoms**     | `src/atoms/`     | Smallest building blocks; a single responsibility; not composed of other components (only of HTML primitives). | `Button`, `Icon`, `Input`, `Label`, `Badge` |
+| **Molecules** | `src/molecules/` | Compositions of 2+ atoms that form a distinct unit.                                                            | `FormField`, `SearchBar`, `MenuItem`        |
+| **Organisms** | `src/organisms/` | Sections of UI made of molecules/atoms; often hold state or data.                                              | `DataTable`, `Dialog`, `Toolbar`, `Ribbon`  |
+| **Templates** | `src/templates/` | Layouts that place organisms/molecules into structure without concrete content.                                | `PageLayout`, `SplitPane`                   |
 
 Rules:
+
 - A component may only depend on components at its own level or **lower** (an organism may use molecules and atoms; an atom may not use a molecule).
 - Pages (concrete content) do **not** live in the library — they live in apps, built either with components directly or via the [schema-driven renderer](./schema-driven-ui.md).
 - If a component would need to depend on a higher level, it is the wrong level — promote or split it.
@@ -67,18 +68,18 @@ import { buttonPropsSchema } from './types';
 import { Button } from './Button';
 
 export const buttonSpec = defineComponentSpec({
-  name: 'Button',                 // stable, unique registry id
-  level: 'atom',                  // atom | molecule | organism | template
+  name: 'Button', // stable, unique registry id
+  level: 'atom', // atom | molecule | organism | template
   package: '@starter/ui-core',
-  category: 'actions',            // for catalog grouping
+  category: 'actions', // for catalog grouping
   summary: 'Triggers an action.', // one-line description for docs
-  component: Button,              // the React component reference
-  props: buttonPropsSchema,       // Zod schema for props (also yields TS types)
-  slots: ['children'],            // named slot children the renderer may inject
+  component: Button, // the React component reference
+  props: buttonPropsSchema, // Zod schema for props (also yields TS types)
+  slots: ['children'], // named slot children the renderer may inject
   events: ['onClick', 'onFocus'], // events this component emits
   defaults: { variant: 'primary', size: 'md' },
   themeKeys: ['color.primary', 'radius.button'], // tokens it consumes (for docs)
-  version: 1,                     // spec version (see schema-driven-ui.md)
+  version: 1, // spec version (see schema-driven-ui.md)
 });
 ```
 

@@ -41,7 +41,9 @@ Tokens are defined as CSS custom properties on a root selector and switched by a
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { /* dark defaults when no explicit theme set */ }
+  :root:not([data-theme]) {
+    /* dark defaults when no explicit theme set */
+  }
 }
 ```
 
@@ -62,6 +64,7 @@ function App() {
 ```
 
 `ThemeProvider`:
+
 - Sets `data-theme` on a configurable root element (default `document.documentElement`) so CSS variables resolve to the active theme.
 - Reads the persisted preference from `storageKey` on mount, falling back to `defaultTheme`, then to the OS `prefers-color-scheme`.
 - Exposes React context via `useTheme()`.

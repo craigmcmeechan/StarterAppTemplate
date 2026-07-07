@@ -30,7 +30,12 @@ const reactLibraryConfig: Linter.Config[] = [
   },
   {
     name: '@starter/eslint-config/react-library/dev-files',
-    files: ['**/*.test.{ts,tsx}', '**/*.stories.{ts,tsx}', '**/vite.config.ts', '**/vitest.config.ts'],
+    files: [
+      '**/*.test.{ts,tsx}',
+      '**/*.stories.{ts,tsx}',
+      '**/vite.config.ts',
+      '**/vitest.config.ts',
+    ],
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
       'react-refresh/only-export-components': 'off',

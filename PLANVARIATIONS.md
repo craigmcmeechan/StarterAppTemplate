@@ -19,6 +19,7 @@ After a variation is logged, a **review sub-agent** updates affected **unstarted
 ## Log
 
 ### PV-001 — 00.3 — eslint-config build shape & tsconfig extends resolution
+
 - **Date:** 2026-07-08
 - **Substep:** phase-00/03-eslint-config-package
 - **What changed:**

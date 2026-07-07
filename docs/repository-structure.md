@@ -201,15 +201,15 @@ Single Storybook instance aggregating stories from all UI packages. See [storybo
 
 ## Root config files
 
-| File | Purpose |
-| --- | --- |
-| `package.json` | Root scripts delegate to `turbo run …`; shared devDependencies. |
-| `pnpm-workspace.yaml` | `packages: ['apps/*', 'packages/*']`. |
-| `turbo.json` | Pipeline: `build`, `dev`, `lint`, `test`, `typecheck`, `storybook`, `build-storybook`, `desktop:dev`, `desktop:build`. |
-| `.npmrc` | pnpm hoisting/linking policy. |
-| `.nvmrc` | Node.js 20 LTS. |
-| `tsconfig.json` | Root references for editor-wide typechecking. |
-| `.github/workflows/` | CI: install → `turbo run build lint typecheck test` + `build-storybook`, remote cache. |
+| File                  | Purpose                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `package.json`        | Root scripts delegate to `turbo run …`; shared devDependencies.                                                        |
+| `pnpm-workspace.yaml` | `packages: ['apps/*', 'packages/*']`.                                                                                  |
+| `turbo.json`          | Pipeline: `build`, `dev`, `lint`, `test`, `typecheck`, `storybook`, `build-storybook`, `desktop:dev`, `desktop:build`. |
+| `.npmrc`              | pnpm hoisting/linking policy.                                                                                          |
+| `.nvmrc`              | Node.js 20 LTS.                                                                                                        |
+| `tsconfig.json`       | Root references for editor-wide typechecking.                                                                          |
+| `.github/workflows/`  | CI: install → `turbo run build lint typecheck test` + `build-storybook`, remote cache.                                 |
 
 ## Naming convention
 

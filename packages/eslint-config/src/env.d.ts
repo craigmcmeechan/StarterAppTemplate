@@ -3,7 +3,9 @@
  * TypeScript type definitions. The declared shapes mirror the flat-config
  * objects each plugin exposes at runtime.
  */
+import type { Linter } from 'eslint';
+
 declare module 'eslint-config-prettier' {
-  const config: import('eslint').Linter.Config;
+  const config: Linter.Config;
   export default config;
 }

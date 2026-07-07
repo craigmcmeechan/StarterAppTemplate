@@ -80,23 +80,23 @@ Every component lives in its own folder and exports a typed `ComponentSpec`; the
 
 ## Backends: two patterns
 
-| Target | Backend | Storage | IPC |
-| --- | --- | --- | --- |
-| Web (`apps/web`) | `apps/api` — Node API (Hono/Fastify + Prisma/Drizzle) | Postgres (`@starter/database`) | HTTP, typed via `@starter/types` |
-| Desktop (`apps/desktop`) | Rust commands in `src-tauri/` | Local SQLite | Tauri `invoke()` |
+| Target                   | Backend                                               | Storage                        | IPC                              |
+| ------------------------ | ----------------------------------------------------- | ------------------------------ | -------------------------------- |
+| Web (`apps/web`)         | `apps/api` — Node API (Hono/Fastify + Prisma/Drizzle) | Postgres (`@starter/database`) | HTTP, typed via `@starter/types` |
+| Desktop (`apps/desktop`) | Rust commands in `src-tauri/`                         | Local SQLite                   | Tauri `invoke()`                 |
 
 The web and desktop backends are **separate patterns** documented separately: [ADR 0003](./decisions/0003-backend-node-api-with-database.md) (web) and [ADR 0006](./decisions/0006-tauri-v2-desktop-support.md) (desktop). `@starter/database` is web-only; the desktop app does not import it.
 
 ## Runtime boundaries
 
-| Boundary | Runtime | Notes |
-| --- | --- | --- |
-| Browser | Vite + React client bundle (`apps/web`) | Shared UI + renderer. |
-| Desktop webview | Vite + React client bundle (`apps/desktop/src`) | Same shared UI + renderer. |
-| Node server | `apps/api` | Web backend (Hono/Fastify). |
-| Native (Rust) | `apps/desktop/src-tauri` | Tauri commands + SQLite. |
-| Database (web) | Postgres | Via `@starter/database`. |
-| Database (desktop) | SQLite | Via Rust (Tauri SQL plugin / sqlx). |
+| Boundary           | Runtime                                         | Notes                               |
+| ------------------ | ----------------------------------------------- | ----------------------------------- |
+| Browser            | Vite + React client bundle (`apps/web`)         | Shared UI + renderer.               |
+| Desktop webview    | Vite + React client bundle (`apps/desktop/src`) | Same shared UI + renderer.          |
+| Node server        | `apps/api`                                      | Web backend (Hono/Fastify).         |
+| Native (Rust)      | `apps/desktop/src-tauri`                        | Tauri commands + SQLite.            |
+| Database (web)     | Postgres                                        | Via `@starter/database`.            |
+| Database (desktop) | SQLite                                          | Via Rust (Tauri SQL plugin / sqlx). |
 
 ## Turborepo
 
@@ -116,7 +116,7 @@ Root scripts delegate to Turbo (`pnpm dev` → `turbo run dev`, etc.).
 ## Related decisions
 
 - [0001 — Monorepo with Turborepo and pnpm](./decisions/0001-monorepo-with-turborepo-and-pnpm.md)
-- [0002 — Frontend: Next.js App Router](./decisions/0002-frontend-nextjs-app-router.md) *(superseded)*
+- [0002 — Frontend: Next.js App Router](./decisions/0002-frontend-nextjs-app-router.md) _(superseded)_
 - [0005 — Vite + React for web and Tauri](./decisions/0005-vite-plus-react-for-web-and-tauri.md)
 - [0006 — Tauri V2 desktop support](./decisions/0006-tauri-v2-desktop-support.md)
 - [0007 — UI component library: Atomic Design](./decisions/0007-ui-component-library-atomic-design.md)

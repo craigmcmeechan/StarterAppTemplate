@@ -34,7 +34,7 @@ export default {
   addons: [
     '@storybook/addon-essentials',
     '@storybook/addon-a11y',
-    '@storybook/addon-themes',     // theme switching in the toolbar
+    '@storybook/addon-themes', // theme switching in the toolbar
     // a custom docs addon that reads ComponentSpec (see below)
   ],
 };

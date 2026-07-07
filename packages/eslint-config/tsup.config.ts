@@ -5,13 +5,7 @@ import { defineConfig } from 'tsup';
  * Emits ESM + CJS + .d.ts for every flat-config preset entry point.
  */
 export default defineConfig({
-  entry: [
-    'src/base.ts',
-    'src/web.ts',
-    'src/node.ts',
-    'src/react-library.ts',
-    'src/index.ts',
-  ],
+  entry: ['src/base.ts', 'src/web.ts', 'src/node.ts', 'src/react-library.ts', 'src/index.ts'],
   format: ['esm'],
   dts: true,
   clean: true,

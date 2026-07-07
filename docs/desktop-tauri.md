@@ -72,12 +72,12 @@ The desktop frontend imports the same packages as the web app:
 
 ```ts
 // apps/desktop/src/main.tsx
-import '@starter/ui-core';       // populate the renderer registry
+import '@starter/ui-core'; // populate the renderer registry
 import '@starter/ui-ribbon';
 import { ThemeProvider } from '@starter/theme';
 import { SchemaUI } from '@starter/ui-renderer';
 import { registry } from '@starter/ui-core';
-import './pages';                // PageSpecs
+import './pages'; // PageSpecs
 ```
 
 Because the UI library uses CSS-variable theming (see [theming.md](./theming.md)) and Vite + React (the same model as the web app — see [architecture.md](./architecture.md)), components render identically in the desktop webview.
@@ -94,14 +94,14 @@ pnpm desktop:build# tauri build → native installer/bundle per tauri.conf.json
 
 ## Differences from the web app
 
-| Concern | `apps/web` | `apps/desktop` |
-| --- | --- | --- |
-| Frontend | Vite + React SPA | Vite + React SPA (same) |
-| Backend | `apps/api` (Node + Postgres) over HTTP | Rust commands over `invoke()` + SQLite |
-| Build | Static/hosted SPA | Native bundle via `tauri build` |
-| Persistence | Server-side (Postgres) | Local SQLite |
-| IPC | `fetch` to `apps/api` (typed via `@starter/types`) | `invoke()` to Rust |
-| Shared | UI library, renderer, theme, ui-spec — identical | identical |
+| Concern     | `apps/web`                                         | `apps/desktop`                         |
+| ----------- | -------------------------------------------------- | -------------------------------------- |
+| Frontend    | Vite + React SPA                                   | Vite + React SPA (same)                |
+| Backend     | `apps/api` (Node + Postgres) over HTTP             | Rust commands over `invoke()` + SQLite |
+| Build       | Static/hosted SPA                                  | Native bundle via `tauri build`        |
+| Persistence | Server-side (Postgres)                             | Local SQLite                           |
+| IPC         | `fetch` to `apps/api` (typed via `@starter/types`) | `invoke()` to Rust                     |
+| Shared      | UI library, renderer, theme, ui-spec — identical   | identical                              |
 
 The shared layer (UI library, renderer, theme, spec) is what makes the template a template: the same component and the same `PageSpec` render on both targets.
 
