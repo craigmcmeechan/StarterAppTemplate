@@ -1,6 +1,6 @@
 # Phase 00 — Bootstrap · Substep 00.5 — `turbo.json` + root `tsconfig.json` references
 
-**Status:** not started
+**Status:** varied
 **Depends on:** 00.2
 **Scope package:** root
 
