@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to StarterAppTemplate are recorded here. This project is built substep-by-substep; one entry is added per committed substep.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Entry format
+
+Each substep adds a bullet under `## [Unreleased]` in this form:
+
+```
+- `<phase>/<substep>` <Conventional-Commit-type>(<scope>): <summary> — <commit-hash>
+```
+
+Example:
+
+```
+- `01/01.4` feat(theme): add ThemeProvider with persistence — abc1234
+```
+
+When a milestone/phase is merged to `main`, its entries move under a dated `## [<version>] - YYYY-MM-DD` heading (versioning via Changesets — see [ADR/plan], Phase 10).
+
+## [Unreleased]
+
+### Added
+
+- `docs/framework` docs: add the sub-agent orchestration framework — CLAUDE.md, AGENTS.md, CHANGELOG.md, PLANVARIATIONS.md, and the phased implementation plan under `docs/implementation-plan/`. No application code yet; this pass stops for review before code substeps begin.
