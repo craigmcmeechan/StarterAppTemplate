@@ -26,3 +26,4 @@ When a milestone/phase is merged to `main`, its entries move under a dated `## [
 
 - `docs/framework` docs: add the sub-agent orchestration framework — CLAUDE.md, AGENTS.md, CHANGELOG.md, PLANVARIATIONS.md, and the phased implementation plan under `docs/implementation-plan/`. No application code yet; this pass stops for review before code substeps begin.
 - `00/00.1` chore(root): scaffold root manifest + pnpm workspace — `package.json` (turbo-proxy scripts, engines, packageManager), `pnpm-workspace.yaml`, `.npmrc`, `.nvmrc`; `pnpm install` green, lockfile generated.
+- `00/00.2` feat(tsconfig): add `@starter/tsconfig` shared bases (base/web/node/react-library/tauri) — strict JSON, extends chains resolve; `tsc` validation deferred to 00.5 (no TS installed yet).

@@ -1,6 +1,6 @@
 # Phase 00 — Bootstrap · Substep 00.2 — `@starter/tsconfig` package
 
-**Status:** not started
+**Status:** done
 **Depends on:** 00.1
 **Scope package:** `@starter/tsconfig`
 
