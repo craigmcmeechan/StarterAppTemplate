@@ -1,6 +1,6 @@
 # Phase 00 — Bootstrap · Substep 00.6 — Vitest base config + sanity test
 
-**Status:** not started
+**Status:** varied
 **Depends on:** 00.5
 **Scope package:** root
 

@@ -10,16 +10,22 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "eslint .",
-    "test": "turbo run test",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@starter/eslint-config": "workspace:*",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@vitest/coverage-v8": "^4.1.10",
     "eslint": "^9.9.0",
+    "jsdom": "^29.1.1",
     "prettier": "^3.3.3",
     "turbo": "^2.10.4",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vitest": "^4.1.10"
   }
 }
