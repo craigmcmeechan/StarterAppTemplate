@@ -1,6 +1,6 @@
 # Phase 00 — Bootstrap · Substep 00.8 — Husky + lint-staged (optional)
 
-**Status:** not started
+**Status:** done
 **Depends on:** 00.4, 00.6
 **Scope package:** root
 
