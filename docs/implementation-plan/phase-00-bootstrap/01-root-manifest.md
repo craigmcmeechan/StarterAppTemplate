@@ -1,6 +1,6 @@
 # Phase 00 — Bootstrap · Substep 00.1 — Root manifest + pnpm workspace
 
-**Status:** not started
+**Status:** done
 **Depends on:** none
 **Scope package:** root
 

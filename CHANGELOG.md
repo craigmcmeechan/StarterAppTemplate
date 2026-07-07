@@ -25,3 +25,4 @@ When a milestone/phase is merged to `main`, its entries move under a dated `## [
 ### Added
 
 - `docs/framework` docs: add the sub-agent orchestration framework — CLAUDE.md, AGENTS.md, CHANGELOG.md, PLANVARIATIONS.md, and the phased implementation plan under `docs/implementation-plan/`. No application code yet; this pass stops for review before code substeps begin.
+- `00/00.1` chore(root): scaffold root manifest + pnpm workspace — `package.json` (turbo-proxy scripts, engines, packageManager), `pnpm-workspace.yaml`, `.npmrc`, `.nvmrc`; `pnpm install` green, lockfile generated.
