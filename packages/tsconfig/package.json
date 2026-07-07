@@ -4,9 +4,14 @@
   "private": true,
   "exports": {
     "./base": "./base.json",
+    "./base.json": "./base.json",
     "./web": "./web.json",
+    "./web.json": "./web.json",
     "./node": "./node.json",
+    "./node.json": "./node.json",
     "./react-library": "./react-library.json",
-    "./tauri": "./tauri.json"
+    "./react-library.json": "./react-library.json",
+    "./tauri": "./tauri.json",
+    "./tauri.json": "./tauri.json"
   }
 }

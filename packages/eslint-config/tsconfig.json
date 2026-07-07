@@ -1,0 +1,9 @@
+{
+  "extends": "@starter/tsconfig/node",
+  "compilerOptions": {
+    "outDir": "dist",
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["src", "tsup.config.ts"]
+}

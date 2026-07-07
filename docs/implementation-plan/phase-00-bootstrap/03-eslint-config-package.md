@@ -1,6 +1,6 @@
 # Phase 00 — Bootstrap · Substep 00.3 — `@starter/eslint-config` package
 
-**Status:** not started
+**Status:** varied
 **Depends on:** 00.1, 00.2
 **Scope package:** `@starter/eslint-config`
 
