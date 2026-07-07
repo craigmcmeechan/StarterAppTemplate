@@ -1,6 +1,6 @@
 # Phase 00 — Bootstrap · Substep 00.7 — CI skeleton (GitHub Actions + Turbo cache)
 
-**Status:** not started
+**Status:** varied
 **Depends on:** 00.5
 **Scope package:** root (`.github/workflows/`)
 
