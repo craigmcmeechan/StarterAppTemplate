@@ -1,6 +1,6 @@
 # Phase 02 — ui-spec · Substep 02.1 — Package scaffold
 
-**Status:** not started
+**Status:** varied
 **Depends on:** 00.8
 **Scope package:** `@starter/ui-spec`
 
