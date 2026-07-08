@@ -52,9 +52,14 @@ const registry = new Map<string, RegistryEntry>();
  * @param spec - The `ComponentSpec` describing the component (indexed by
  *   `spec.name`).
  * @param component - The React component to resolve when `lookup(name)` is
- *   called.
+ *   called. Generic in `TProps` so callers pass components with their own
+ *   props type (e.g. `ComponentType<{ label: string }>`); the registry widens
+ *   internally to `ComponentType<Record<string, unknown>>` since it is
+ *   component-agnostic.
+ * @typeParam TProps - The component's own props type, inferred from
+ *   `component`.
  */
-export function register(spec: ComponentSpec, component: ComponentType): void {
+export function register<TProps>(spec: ComponentSpec, component: ComponentType<TProps>): void {
   const name = spec.name;
   if (registry.has(name)) {
     console.warn(`[ui-renderer] Re-registering component "${name}" — overwriting prior entry.`);

@@ -1,6 +1,6 @@
 # Phase 03 — ui-renderer · Substep 03.3 — `renderNode` (resolve + validate + fill slots)
 
-**Status:** not started
+**Status:** done
 **Depends on:** 03.2
 **Scope package:** `@starter/ui-renderer`
 
