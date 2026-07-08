@@ -8,10 +8,12 @@
 
 Wire the package barrel at `packages/ui-spec/src/index.ts` to re-export everything from `component-spec.ts`, `page-spec.ts`, `version.ts`, and `define-spec.ts`, then run the full Phase 02 quality gates: `pnpm --filter @starter/ui-spec build` (tsup ESM + CJS + `.d.ts`), `pnpm -r typecheck`, `pnpm vitest run` for `@starter/ui-spec`, `pnpm lint`, and `pnpm format:check`. This substep does not add new schema logic — it consolidates the exports and proves the package builds and is consumable as `@starter/ui-spec` from a downstream workspace.
 
+Additionally — as anticipated by the 02.2 CHANGELOG note _"zod stays a devDep (move to dependencies/peerDependencies is 02.5)"_ — this substep moves `zod` into `peerDependencies` in `packages/ui-spec/package.json` (keeping it in `devDependencies` for the package's own tests/build, mirroring `@starter/theme`'s `react`/`react-dom` peer+dev pattern). `@starter/ui-spec` exports runtime Zod schema objects (`componentSpecSchema`, etc.), so any consumer that derives prop types or validates at runtime must provide a compatible `zod`; declaring it as a peer encodes that contract. See PV-009.
+
 ## Files
 
-- `packages/ui-spec/src/index.ts` — barrel re-exporting: `componentSpecSchema`, `componentLevelSchema`, `type ComponentSpec`, `type ComponentLevel` (from `./component-spec`); `pageNodeSchema`, `pageSpecSchema`, `slotsSchema`, `eventHandlerSchema`, `bindingSchema`, `type PageNode`, `type PageSpec`, `type EventHandler`, `type Binding` (from `./page-spec`); `defineComponentSpec` (from `./define-spec`); `SPEC_FORMAT_VERSION`, `semverIshSchema`, `specVersionSchema`, `resolveSpecVersion`, `type SpecVersion`, `type ResolvedSpecVersion` (from `./version`).
-- (No other files change in this substep unless a deviation requires it.)
+- `packages/ui-spec/src/index.ts` — barrel re-exporting: `componentSpecSchema`, `componentLevelSchema`, `type ComponentSpec`, `type ComponentLevel` (from `./component-spec`); `pageNodeSchema`, `pageSpecSchema`, `slotsSchema`, `eventHandlerSchema`, `bindingSchema`, `type PageNode`, `type PageSpec`, `type EventHandler`, `type Binding` (from `./page-spec`); `defineComponentSpec` (from `./define-spec`); `SPEC_FORMAT_VERSION`, `semverIshSchema`, `specVersionSchema`, `resolveSpecVersion`, `type SpecVersion`, `type ResolvedSpecVersion` (from `./version`). Use explicit named re-exports (`export { }` + `export type { }`, grouped by module) to match `@starter/theme`'s barrel style.
+- `packages/ui-spec/package.json` — add `"peerDependencies": { "zod": "^3.23.8" }` (keep `zod` in `devDependencies`). No `pnpm install` lockfile change is expected (peer declarations add no resolutions).
 
 ## Sub-agent prompt
 
@@ -33,9 +35,12 @@ Scope (do ONLY this):
    - From './define-spec': defineComponentSpec.
    - From './version': SPEC_FORMAT_VERSION, semverIshSchema, specVersionSchema, resolveSpecVersion,
      type SpecVersion, type ResolvedSpecVersion.
-   Use `export * from './<module>'` for type-only and value exports, OR explicit named re-exports —
-   whichever the ESLint flat config permits. Do NOT re-export anything not listed above.
-2. Run the full Phase 02 quality gates and report each result:
+   Use explicit named re-exports (`export { }` for values, `export type { }` for types, grouped by
+   module) — matching `@starter/theme`'s barrel style. Do NOT re-export anything not listed above.
+2. In packages/ui-spec/package.json, add `"peerDependencies": { "zod": "^3.23.8 }"` (keep `zod` in
+   `devDependencies`). This is the move anticipated by the 02.2 CHANGELOG. Run `pnpm install` to
+   confirm no lockfile breakage / peer errors (none expected — ui-spec has no consumers yet).
+3. Run the full Phase 02 quality gates and report each result:
    - pnpm --filter @starter/ui-spec build  (tsup emits dist/index.js, dist/index.cjs, dist/index.d.ts)
    - pnpm -r typecheck
    - pnpm vitest run  (for @starter/ui-spec — all tests from 02.2–02.4 must still pass)
@@ -66,10 +71,12 @@ the orchestrator can log a PLANVARIATION.
 - `pnpm vitest run` for `@starter/ui-spec` — all tests from 02.2, 02.3, and 02.4 still pass.
 - `pnpm lint` passes on `packages/ui-spec`.
 - `pnpm format:check` passes on `packages/ui-spec`.
+- `pnpm install` succeeds with no peer-dependency errors (zod peer declared; ui-spec has no consumers yet).
 
 ## Done criteria
 
 - `src/index.ts` re-exports the full public surface listed above and nothing else.
+- `packages/ui-spec/package.json` declares `zod` as a peerDependency (and keeps it as a devDependency).
 - `tsup` build emits ESM + CJS + `.d.ts` for the barrel.
 - All Phase 02 tests pass and the quality gates are green.
 - No deviation, OR a PLANVARIATIONS entry logged.
