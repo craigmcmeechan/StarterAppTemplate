@@ -1,6 +1,6 @@
 # Phase 03 — ui-renderer · Substep 03.2 — Component registry
 
-**Status:** not started
+**Status:** done
 **Depends on:** 03.1
 **Scope package:** `@starter/ui-renderer`
 
