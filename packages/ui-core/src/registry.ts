@@ -33,8 +33,10 @@ import { SplitPane, splitPaneSpec } from './templates/SplitPane';
  * registry by calling `register(spec, component)` for each.
  *
  * SELF-REGISTRATION INVARIANT: an app `import '@starter/ui-core'` triggers this
- * function as a module side effect (see `src/index.ts`), populating the
- * renderer registry so `<SchemaUI>` can resolve components by name. The
+ * function as a module side effect — `src/index.ts` does `import './registry'`,
+ * and this module calls {@link registerAll} at the end of its top level (see
+ * the call below), populating the renderer registry so `<SchemaUI>` can resolve
+ * components by name. No further call from the consumer is required. The
  * registry is a module-level `Map` in `@starter/ui-renderer`; re-importing
  * this package during HMR/tests re-registers (overwriting with a `console.warn`
  * — see `@starter/ui-renderer`'s `register`), so registration is idempotent.
@@ -58,3 +60,11 @@ export function registerAll(): void {
   register(pageLayoutSpec, PageLayout);
   register(splitPaneSpec, SplitPane);
 }
+
+// SELF-REGISTRATION SIDE EFFECT: run registerAll() at module load so that a
+// bare `import '@starter/ui-core'` (whose barrel `src/index.ts` contains
+// `import './registry'`) populates `@starter/ui-renderer`'s registry without
+// any further calls from the consumer. This makes the self-registration
+// invariant documented in `src/index.ts` literally true. Re-imports during
+// HMR/tests are idempotent (see {@link registerAll} JSDoc above).
+registerAll();

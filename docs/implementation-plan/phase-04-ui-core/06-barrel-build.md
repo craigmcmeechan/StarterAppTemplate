@@ -1,6 +1,6 @@
 # Phase 04 — ui-core · Substep 04.6 — Barrel `src/index.ts` + build + full vitest + registry assertion
 
-**Status:** not started
+**Status:** done
 **Depends on:** 04.5
 **Scope package:** `@starter/ui-core`
 
