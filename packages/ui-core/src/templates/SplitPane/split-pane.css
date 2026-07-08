@@ -1,0 +1,71 @@
+/*
+ * split-pane.css — styles for the SplitPane template.
+ *
+ * Consumes only theme tokens via `var(--token)`. No hard-coded colors/sizes
+ * (the orientation classes set `flex-direction`, which is structural, not a
+ * design token).
+ *
+ * Token mappings (the theme lacks dedicated splitter tokens — see the
+ * substep's variation triggers):
+ * - `--color-splitter` → `var(--color-border)` (the theme has no
+ *   `--color-splitter`; `--color-border` is the closest neutral divider).
+ *   `themeKeys` lists `color.border` (the real consumed token).
+ * - `--color-splitter-hover` → `var(--color-primary)` (the theme has no
+ *   `--color-splitter-hover`; `--color-primary` is the interactive accent).
+ *   `themeKeys` lists `color.primary` (the real consumed token).
+ * - `--space-1` (splitter thickness) → exists directly.
+ * - `--color-border` (pane dividers, if any) → exists directly.
+ *
+ * `themeKeys` lists the tokens ACTUALLY consumed: `space.1`, `color.border`,
+ * `color.primary` (the substep's Files section referenced the conceptual
+ * `color.splitter`/`color.splitter.hover` — documented here as mapped to
+ * `color.border`/`color.primary`; see the substep's variation trigger).
+ */
+
+.split-pane {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Orientation drives flex-direction: horizontal = panes side-by-side
+   (splitter is a vertical bar); vertical = panes stacked. */
+.split-pane--horizontal {
+  flex-direction: row;
+}
+
+.split-pane--vertical {
+  flex-direction: column;
+}
+
+.split-pane__start,
+.split-pane__end {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* The splitter bar. thickness via --space-1; neutral divider via
+   --color-border; hover/active accent via --color-primary. Focusable
+   (tabindex=0) so it shows a focus outline. */
+.split-pane__splitter {
+  flex: 0 0 var(--space-1);
+  background-color: var(--color-border);
+  cursor: col-resize;
+  outline: none;
+}
+
+.split-pane--horizontal .split-pane__splitter {
+  cursor: col-resize;
+}
+
+.split-pane--vertical .split-pane__splitter {
+  cursor: row-resize;
+}
+
+.split-pane__splitter:hover,
+.split-pane__splitter:focus-visible {
+  background-color: var(--color-primary);
+}

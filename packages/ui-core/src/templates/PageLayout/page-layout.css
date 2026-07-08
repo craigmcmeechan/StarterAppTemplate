@@ -1,0 +1,91 @@
+/*
+ * page-layout.css — styles for the PageLayout template.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `calc()` over tokens).
+ * No hard-coded colors/sizes/radii. The only literal values are the max-width
+ * `rem` figures below: the theme defines NO `--maxwidth-*` tokens, so the four
+ * size classes use literal `rem`/`%` values — the documented exception (a
+ * layout constraint, not a design token the theme carries; see the substep's
+ * variation triggers).
+ *
+ * STRUCTURAL CHOICE: PageLayout is purely structural — it renders its own
+ * landmark elements and applies NO surface background (no `--color-surface`).
+ * It does consume `--color-border` for the header/footer dividers and
+ * `--space-4` for region padding + the grid gap. `themeKeys` therefore lists
+ * `space.4`, `maxwidth.page`, and `color.border` (NOT `color.surface`, which
+ * the substep's Files section referenced but this structural template does not
+ * consume — see the substep's variation trigger).
+ *
+ * Token mappings:
+ * - `--maxwidth-page` → literal rem values (no theme max-width token). Listed
+ *   in `themeKeys` as `maxwidth.page` to document the conceptual size.
+ * - `--color-border` (header/footer dividers) → exists directly.
+ * - `--space-4` (region padding + grid gap) → exists directly.
+ */
+
+.page-layout {
+  display: grid;
+  grid-template-areas:
+    'header header'
+    'main aside'
+    'footer footer';
+  grid-template-columns: 1fr minmax(0, auto);
+  gap: var(--space-4);
+  min-height: 100%;
+  margin-inline: auto;
+}
+
+.page-layout__header {
+  grid-area: header;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-layout__main {
+  grid-area: main;
+  padding: var(--space-4);
+}
+
+.page-layout__aside {
+  grid-area: aside;
+  padding: var(--space-4);
+}
+
+.page-layout__footer {
+  grid-area: footer;
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Responsive collapse: aside drops below main on narrow viewports. jsdom does
+   not evaluate media queries, so tests assert the <aside> element exists
+   rather than the computed layout (see the substep's variation trigger). */
+@media (max-width: 48rem) {
+  .page-layout {
+    grid-template-areas:
+      'header'
+      'main'
+      'aside'
+      'footer';
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Max-width size classes. The theme defines NO max-width tokens; these are
+   literal rem/% values (the documented exception, a layout constraint, not a
+   design token). `full` is fluid. */
+.page-layout--sm {
+  max-width: 36rem;
+}
+
+.page-layout--md {
+  max-width: 48rem;
+}
+
+.page-layout--lg {
+  max-width: 64rem;
+}
+
+.page-layout--full {
+  max-width: 100%;
+}

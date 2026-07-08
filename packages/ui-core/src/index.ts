@@ -15,6 +15,8 @@
  *   props type and `*Spec`).
  * - The two organisms and their specs: `Card`, `Dialog` (each with its props
  *   type and `*Spec`).
+ * - The two templates and their specs: `PageLayout`, `SplitPane` (each with its
+ *   props type and `*Spec`).
  *
  * See `docs/schema-driven-ui.md` for the full flow and `docs/ui-library.md`
  * for the per-component folder pattern.
@@ -51,3 +53,11 @@ export {
 export { MenuItem, type MenuItemProps, menuItemSpec } from './molecules/MenuItem';
 export { Card, type CardProps, type CardWidth, cardSpec } from './organisms/Card';
 export { Dialog, type DialogProps, dialogSpec } from './organisms/Dialog';
+export { PageLayout, type PageLayoutProps, pageLayoutSpec } from './templates/PageLayout';
+export {
+  SplitPane,
+  computeSplit,
+  type SplitPaneProps,
+  type SplitPaneOrientation,
+  splitPaneSpec,
+} from './templates/SplitPane';

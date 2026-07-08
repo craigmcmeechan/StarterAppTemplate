@@ -25,6 +25,8 @@ import { FormField, formFieldSpec } from './molecules/FormField';
 import { MenuItem, menuItemSpec } from './molecules/MenuItem';
 import { Card, cardSpec } from './organisms/Card';
 import { Dialog, dialogSpec } from './organisms/Dialog';
+import { PageLayout, pageLayoutSpec } from './templates/PageLayout';
+import { SplitPane, splitPaneSpec } from './templates/SplitPane';
 
 /**
  * Registers every `@starter/ui-core` component into `@starter/ui-renderer`'s
@@ -38,8 +40,9 @@ import { Dialog, dialogSpec } from './organisms/Dialog';
  * — see `@starter/ui-renderer`'s `register`), so registration is idempotent.
  *
  * Currently registers the six atoms (`Button`, `Icon`, `Input`, `Label`,
- * `Badge`, `Text`), the two molecules (`FormField`, `MenuItem`), and the two
- * organisms (`Card`, `Dialog`). Templates are added as those land.
+ * `Badge`, `Text`), the two molecules (`FormField`, `MenuItem`), the two
+ * organisms (`Card`, `Dialog`), and the two templates (`PageLayout`,
+ * `SplitPane`) — 12 components total.
  */
 export function registerAll(): void {
   register(buttonSpec, Button);
@@ -52,4 +55,6 @@ export function registerAll(): void {
   register(menuItemSpec, MenuItem);
   register(cardSpec, Card);
   register(dialogSpec, Dialog);
+  register(pageLayoutSpec, PageLayout);
+  register(splitPaneSpec, SplitPane);
 }

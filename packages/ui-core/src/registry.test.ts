@@ -15,17 +15,17 @@ import { registerAll } from './registry';
  * side effects.
  *
  * The six atoms (`Button`, `Icon`, `Input`, `Label`, `Badge`, `Text`), two
- * molecules (`FormField`, `MenuItem`), and two organisms (`Card`, `Dialog`) are
- * registered (10 total).
+ * molecules (`FormField`, `MenuItem`), two organisms (`Card`, `Dialog`), and
+ * two templates (`PageLayout`, `SplitPane`) are registered (12 total).
  */
 describe('ui-core registry self-registration', () => {
   beforeEach(() => {
     clearRegistry();
   });
 
-  it('registerAll() populates the registry with all ten components (6 atoms + 2 molecules + 2 organisms)', () => {
+  it('registerAll() populates the registry with all twelve components (6 atoms + 2 molecules + 2 organisms + 2 templates)', () => {
     registerAll();
-    expect(getRegistry().size).toBe(10);
+    expect(getRegistry().size).toBe(12);
     for (const name of ['Button', 'Icon', 'Input', 'Label', 'Badge', 'Text']) {
       const entry = lookup(name);
       expect(entry.spec.name).toBe(name);
@@ -44,6 +44,12 @@ describe('ui-core registry self-registration', () => {
       expect(entry.spec.level).toBe('organism');
       expect(entry.Component).toBeDefined();
     }
+    for (const name of ['PageLayout', 'SplitPane']) {
+      const entry = lookup(name);
+      expect(entry.spec.name).toBe(name);
+      expect(entry.spec.level).toBe('template');
+      expect(entry.Component).toBeDefined();
+    }
   });
 
   it('lookup("Button") throws before registerAll() runs (registry is cleared)', () => {
@@ -54,11 +60,13 @@ describe('ui-core registry self-registration', () => {
   it('registerAll() is idempotent (re-registering overwrites with a warning)', () => {
     registerAll();
     registerAll();
-    expect(getRegistry().size).toBe(10);
+    expect(getRegistry().size).toBe(12);
     expect(lookup('Button').spec.name).toBe('Button');
     expect(lookup('FormField').spec.name).toBe('FormField');
     expect(lookup('MenuItem').spec.name).toBe('MenuItem');
     expect(lookup('Card').spec.name).toBe('Card');
     expect(lookup('Dialog').spec.name).toBe('Dialog');
+    expect(lookup('PageLayout').spec.name).toBe('PageLayout');
+    expect(lookup('SplitPane').spec.name).toBe('SplitPane');
   });
 });

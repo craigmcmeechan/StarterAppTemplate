@@ -1,6 +1,6 @@
 # Phase 04 — ui-core · Substep 04.5 — Templates: `PageLayout`, `SplitPane`
 
-**Status:** not started
+**Status:** done
 **Depends on:** 04.4
 **Scope package:** `@starter/ui-core`
 
