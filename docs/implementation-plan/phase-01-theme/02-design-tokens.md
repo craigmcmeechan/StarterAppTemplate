@@ -1,6 +1,6 @@
 # Phase 01 — Theme · Substep 01.2 — Design tokens + base CSS
 
-**Status:** not started
+**Status:** done
 **Depends on:** 01.1
 **Scope package:** `@starter/theme`
 

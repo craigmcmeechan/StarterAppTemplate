@@ -1,0 +1,15 @@
+/**
+ * index.css — CSS entry for @starter/theme.
+ *
+ * Import order is significant: tokens must come first so the custom properties
+ * are defined before `base.css` consumes them. The package barrel re-exports
+ * this so consumers can `import '@starter/theme'` for the full CSS, or import
+ * `@starter/theme/tokens.css` / `@starter/theme/base.css` directly.
+ *
+ * Note: this file is NOT copied to `dist/` by the tsup `onSuccess` step; the
+ * barrel wires the CSS entry. `tokens.css` and `base.css` are copied to
+ * `dist/` and exposed as subpath exports.
+ */
+
+@import './tokens.css';
+@import './base.css';

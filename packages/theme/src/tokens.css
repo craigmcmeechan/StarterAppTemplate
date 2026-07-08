@@ -1,0 +1,110 @@
+/**
+ * tokens.css — Design tokens for @starter/theme.
+ *
+ * Tokens are defined as CSS custom properties on the root selector and switched
+ * via a `data-theme` attribute on the document element:
+ *   - `:root, [data-theme='light']` — light defaults (also the OS default).
+ *   - `[data-theme='dark']` — dark overrides only; tokens not overridden are
+ *     inherited from the light set above.
+ *   - `@media (prefers-color-scheme: dark) { :root:not([data-theme]) { … } }`
+ *     — applies the dark defaults when the OS prefers dark AND no explicit
+ *     `data-theme` has been set. Setting `data-theme` always wins over the OS
+ *     preference.
+ *
+ * Rule for components: consume tokens via `var(--token)`, never hard-coded
+ * values. This keeps the same component rendering identically across light,
+ * dark, and custom themes.
+ */
+
+:root,
+[data-theme='light'] {
+  /* Color — core (names fixed by docs/theming.md) */
+  --color-bg: #ffffff;
+  --color-fg: #1a1a1a;
+  --color-primary: #2563eb;
+
+  /* Color — semantic (added beyond the docs/theming.md minimum) */
+  --color-surface: #ffffff;
+  --color-muted: #f4f4f5;
+  --color-border: #e4e4e7;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-on-primary: #ffffff;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-button: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Spacing — 4px scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* Typography */
+  --font-size-root: 16px;
+  --font-family:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --line-height: 1.5;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* z-index */
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-modal: 1200;
+  --z-toast: 1300;
+}
+
+[data-theme='dark'] {
+  /* Color — core dark overrides (names fixed by docs/theming.md) */
+  --color-bg: #0b0b0c;
+  --color-fg: #f5f5f5;
+  --color-primary: #60a5fa;
+
+  /* Color — semantic dark overrides */
+  --color-surface: #18181b;
+  --color-muted: #27272a;
+  --color-border: #3f3f46;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-on-primary: #0b0b0c;
+
+  /* Shadow — softer on dark backgrounds */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    /* Same dark overrides as [data-theme='dark'], applied only when no
+       explicit data-theme is set, so the OS preference can drive the default. */
+    --color-bg: #0b0b0c;
+    --color-fg: #f5f5f5;
+    --color-primary: #60a5fa;
+
+    --color-surface: #18181b;
+    --color-muted: #27272a;
+    --color-border: #3f3f46;
+    --color-danger: #f87171;
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-on-primary: #0b0b0c;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+}

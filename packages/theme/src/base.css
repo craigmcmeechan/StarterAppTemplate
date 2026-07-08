@@ -1,0 +1,51 @@
+/**
+ * base.css — Minimal CSS reset + base element styles.
+ *
+ * Import order: `tokens.css` MUST be imported before this file so the custom
+ * properties resolve. `index.css` enforces that order:
+ *   @import './tokens.css';
+ *   @import './base.css';
+ *
+ * Rule for components (and this file): every visual value is a `var(--token)`
+ * reference — no hard-coded colors, font sizes, spacing, or radii. Components
+ * consume tokens via `var(--token)`, never hard-coded values.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-root);
+  line-height: var(--line-height);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: var(--radius-button);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
