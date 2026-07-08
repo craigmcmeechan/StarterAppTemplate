@@ -1,6 +1,6 @@
 # Phase 03 — ui-renderer · Substep 03.5 — `<SchemaUI spec registry />` + ErrorBoundary
 
-**Status:** not started
+**Status:** done
 **Depends on:** 03.4
 **Scope package:** `@starter/ui-renderer`
 
