@@ -1,7 +1,7 @@
 # Phase 06 — storybook · Substep 06.1 — Package scaffold
 
 **Status:** not started
-**Depends on:** 05.6, 04.14, 01.6
+**Depends on:** 05.6, 04.6, 01.6
 **Scope package:** `@starter/storybook`
 
 ## Goal

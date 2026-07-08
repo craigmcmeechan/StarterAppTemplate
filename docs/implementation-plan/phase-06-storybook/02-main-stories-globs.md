@@ -61,7 +61,7 @@ orchestrator can log a PLANVARIATION.
 - `pnpm -r typecheck` passes for `@starter/storybook` (main.ts typechecks against `@storybook/types` / `StorybookConfig`).
 - `pnpm lint` passes on `packages/storybook/.storybook/main.ts`.
 - `pnpm format:check` passes.
-- **Glob validity (smoke):** `pnpm --filter @starter/storybook storybook` boots without a "No stories loaded" error and the sidebar/lists resolves at least one story file from `ui-core` and one from `ui-ribbon` (full "all stories discovered" assertion is 06.5, but the globs must match real files here — if 04.14/05.6 have not landed yet, the globs still must be syntactically valid and Storybook must not error on config load).
+- **Glob validity (smoke):** `pnpm --filter @starter/storybook storybook` boots without a "No stories loaded" error and the sidebar/lists resolves at least one story file from `ui-core` and one from `ui-ribbon` (full "all stories discovered" assertion is 06.5, but the globs must match real files here — if 04.6/05.6 have not landed yet, the globs still must be syntactically valid and Storybook must not error on config load).
 - The `stories` array uses paths relative to `packages/storybook/.storybook/` that actually reach `packages/ui-core/src/` and `packages/ui-ribbon/src/` (verify by `ls`/glob expansion).
 
 ## Done criteria

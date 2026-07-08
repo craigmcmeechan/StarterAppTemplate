@@ -6,7 +6,7 @@
 
 ## Goal
 
-Scaffold the `@starter/ui-core` package at `packages/ui-core`: a `package.json` (scope `@starter/ui-core`, `private: true`, `exports` map, build/lint/test/typecheck scripts), a `tsconfig.json` extending `@starter/tsconfig/react-library.json`, a `tsup.config.ts` for ESM + CJS + `.d.ts` emit with component CSS bundled/copied into `dist/`, a `vitest.config.ts` configured for **jsdom** + `@testing-library/react` + `@testing-library/user-event`, an `eslint.config.mjs` extending `@starter/eslint-config`'s react-library preset, and the atomic-level folder skeleton (`src/atoms/`, `src/molecules/`, `src/organisms/`, `src/templates/`). `dependencies` include `@starter/theme` (`workspace:*`), `@starter/ui-spec` (`workspace:*`), and `@starter/ui-renderer` (`workspace:*`); `peerDependencies` include `react`/`react-dom`; `devDependencies` include the Testing Library stack + `vitest` + `tsup` + internal config packages. This substep also establishes the **registry self-registration pattern**: a small `registerAll()` helper plus a module side-effect registration path, proven by a smoke test that imports the package and confirms a sample spec lands in the renderer registry. The placeholder barrel (`src/index.ts`) and a sample atom folder demonstrate the pattern that every component substep 04.2–04.13 will reuse.
+Scaffold the `@starter/ui-core` package at `packages/ui-core`: a `package.json` (scope `@starter/ui-core`, `private: true`, `exports` map, build/lint/test/typecheck scripts), a `tsconfig.json` extending `@starter/tsconfig/react-library.json`, a `tsup.config.ts` for ESM + CJS + `.d.ts` emit with component CSS bundled/copied into `dist/`, a `vitest.config.ts` configured for **jsdom** + `@testing-library/react` + `@testing-library/user-event`, an `eslint.config.mjs` extending `@starter/eslint-config`'s react-library preset, and the atomic-level folder skeleton (`src/atoms/`, `src/molecules/`, `src/organisms/`, `src/templates/`). `dependencies` include `@starter/theme` (`workspace:*`), `@starter/ui-spec` (`workspace:*`), and `@starter/ui-renderer` (`workspace:*`); `peerDependencies` include `react`/`react-dom`; `devDependencies` include the Testing Library stack + `vitest` + `tsup` + internal config packages. This substep also establishes the **registry self-registration pattern**: a small `registerAll()` helper plus a module side-effect registration path, proven by a smoke test that imports the package and confirms a sample spec lands in the renderer registry. The placeholder barrel (`src/index.ts`) and a sample atom folder demonstrate the pattern that every component level substep 04.2–04.5 will reuse.
 
 ## Files
 
@@ -16,8 +16,8 @@ Scaffold the `@starter/ui-core` package at `packages/ui-core`: a `package.json` 
 - `packages/ui-core/vitest.config.ts` — references the root Vitest base; `environment: 'jsdom'`; `setupFiles` registering `@testing-library/jest-dom`; `include: ['src/**/*.test.{ts,tsx}']`.
 - `packages/ui-core/eslint.config.mjs` — flat config extending `@starter/eslint-config` (react-library preset).
 - `packages/ui-core/src/index.ts` — placeholder barrel that imports a sample atom folder and calls `registerAll()`, re-exporting the registry and any sample exports. Establishes the side-effect registration contract.
-- `packages/ui-core/src/registry.ts` — `registerAll()` helper that imports `@starter/ui-renderer`'s `register` and registers each component's spec + component (initially a sample/placeholder atom, extended by 04.14 to import every component folder). JSDoc on `registerAll`.
-- `packages/ui-core/src/atoms/.gitkeep` — placeholder so the `atoms/` folder exists (removed implicitly once 04.2 adds the first real atom folder).
+- `packages/ui-core/src/registry.ts` — `registerAll()` helper that imports `@starter/ui-renderer`'s `register` and registers each component's spec + component (initially a sample/placeholder atom, extended by 04.6 to import every component folder). JSDoc on `registerAll`.
+- `packages/ui-core/src/atoms/.gitkeep` — placeholder so the `atoms/` folder exists (removed implicitly once 04.2 adds the real atom folders).
 - `packages/ui-core/src/molecules/.gitkeep` — placeholder for the `molecules/` folder.
 - `packages/ui-core/src/organisms/.gitkeep` — placeholder for the `organisms/` folder.
 - `packages/ui-core/src/templates/.gitkeep` — placeholder for the `templates/` folder.
@@ -67,7 +67,7 @@ Scope (do ONLY this):
    - `import { register } from '@starter/ui-renderer'`.
    - `export function registerAll(): void` that registers each component's spec + component. Initially
      register a SINGLE placeholder/sample atom (e.g. a trivial `Sample` component with a minimal spec)
-     to prove the pattern; document that 04.14 replaces the body with imports of every component folder.
+     to prove the pattern; document that 04.6 finalises the body with imports of every component folder.
    - JSDoc on registerAll explaining the self-registration contract: an app `import '@starter/ui-core'`
      triggers `registerAll()` as a module side effect, populating the renderer registry.
 8. Create packages/ui-core/src/index.ts: import './registry' (or call registerAll()) for the side effect,
@@ -88,7 +88,7 @@ Conventions:
 - Exact package names + folder layout from docs/repository-structure.md.
 - Per-component folder pattern from docs/ui-library.md where applicable (the sample atom may live in a
   minimal src/atoms/sample/ folder to demonstrate the pattern — index.ts, Sample.tsx, types.ts, sample.css,
-  Sample.spec.ts — but keep it minimal; 04.2 introduces the first real atom).
+  Sample.spec.ts — but keep it minimal; 04.2 introduces the real atoms).
 - TypeScript strict; no `any` without justification.
 - The registry self-registration pattern is the load-bearing contract of this substep: importing the
   package MUST populate @starter/ui-renderer's registry. Do NOT skip the smoke test.

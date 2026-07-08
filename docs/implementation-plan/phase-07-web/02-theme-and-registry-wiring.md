@@ -1,7 +1,7 @@
 # Phase 07 — web · Substep 07.2 — Theme + registry wiring
 
 **Status:** not started
-**Depends on:** 07.1, 04.14, 05.6, 01.6
+**Depends on:** 07.1, 04.6, 05.6, 01.6
 **Scope package:** `apps/web`
 
 ## Goal

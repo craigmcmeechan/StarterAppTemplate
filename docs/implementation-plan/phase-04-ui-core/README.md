@@ -8,24 +8,16 @@
 
 ## Substeps
 
-| Substep                               | Title                                                                                                     | Status      |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------- |
-| [04.1](./01-package-scaffold.md)      | Package scaffold + registry self-registration pattern                                                     | not started |
-| [04.2](./02-atom-button.md)           | Atom: `Button` (primary/secondary/ghost, sizes, loading, disabled)                                        | not started |
-| [04.3](./03-atom-icon.md)             | Atom: `Icon` (SVG icon set wrapper; size via tokens)                                                      | not started |
-| [04.4](./04-atom-input.md)            | Atom: `Input` (text input; value/onChange; aria; focus ring via token)                                    | not started |
-| [04.5](./05-atom-label.md)            | Atom: `Label` (associated `htmlFor`)                                                                      | not started |
-| [04.6](./06-atom-badge.md)            | Atom: `Badge` (count/status pill)                                                                         | not started |
-| [04.7](./07-atom-text.md)             | Atom: `Text` (typographic primitive; sizes/weights via tokens)                                            | not started |
-| [04.8](./08-molecule-form-field.md)   | Molecule: `FormField` (composes `Label` + `Input` + error text)                                           | not started |
-| [04.9](./09-molecule-menu-item.md)    | Molecule: `MenuItem` (composes `Icon` + `Text`; optional shortcut)                                        | not started |
-| [04.10](./10-organism-card.md)        | Organism: `Card` (header/body/footer named slots)                                                         | not started |
-| [04.11](./11-organism-dialog.md)      | Organism: `Dialog` (modal; `open`/`onClose`; focus trap; a11y)                                            | not started |
-| [04.12](./12-template-page-layout.md) | Template: `PageLayout` (header/main/aside/footer slots)                                                   | not started |
-| [04.13](./13-template-split-pane.md)  | Template: `SplitPane` (resizable two-pane layout; `start`/`end` slots)                                    | not started |
-| [04.14](./14-barrel-build.md)         | Barrel `src/index.ts` (imports all components → self-register) + build + full vitest + registry assertion | not started |
+| Substep                          | Title                                                                                                     | Status      |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------- |
+| [04.1](./01-package-scaffold.md) | Package scaffold + registry self-registration pattern                                                     | not started |
+| [04.2](./02-atoms.md)            | Atoms: `Button`, `Icon`, `Input`, `Label`, `Badge`, `Text` (six atoms, one dispatch)                      | not started |
+| [04.3](./03-molecules.md)        | Molecules: `FormField` (composes `Label` + `Input` + error text), `MenuItem` (composes `Icon` + `Text`)   | not started |
+| [04.4](./04-organisms.md)        | Organisms: `Card` (header/body/footer slots), `Dialog` (modal; `open`/`onClose`; focus trap; a11y)        | not started |
+| [04.5](./05-templates.md)        | Templates: `PageLayout` (header/main/aside/footer slots), `SplitPane` (resizable two-pane; `start`/`end`) | not started |
+| [04.6](./06-barrel-build.md)     | Barrel `src/index.ts` (imports all components → self-register) + build + full vitest + registry assertion | not started |
 
-## Phase test plan (run after 04.14)
+## Phase test plan (run after 04.6)
 
 - `pnpm install` succeeds and links `@starter/ui-core` into the workspace.
 - `pnpm --filter @starter/ui-core build` succeeds (tsup emits ESM + CJS + `.d.ts`, and the component CSS is bundled/copied into `dist/`).
@@ -33,7 +25,7 @@
 - `pnpm vitest run` for `@starter/ui-core` passes:
   - Every component's `*.test.tsx` renders with Testing Library, asserts key props/interactions/a11y, and passes.
   - Every component's `ComponentSpec` parses via `defineComponentSpec` / `componentSpecSchema` (no spec is invalid).
-  - Importing `@starter/ui-core` (the barrel) registers **all** component specs into the renderer registry: after `import '@starter/ui-core'`, `lookup('Button')`, `lookup('Icon')`, `lookup('Input')`, `lookup('Label')`, `lookup('Badge')`, `lookup('Text')`, `lookup('FormField')`, `lookup('MenuItem')`, `lookup('Card')`, `lookup('Dialog')`, `lookup('PageLayout')`, `lookup('SplitPane')` all resolve, and the registry size matches the number of components authored in 04.2–04.13.
+  - Importing `@starter/ui-core` (the barrel) registers **all** component specs into the renderer registry: after `import '@starter/ui-core'`, `lookup('Button')`, `lookup('Icon')`, `lookup('Input')`, `lookup('Label')`, `lookup('Badge')`, `lookup('Text')`, `lookup('FormField')`, `lookup('MenuItem')`, `lookup('Card')`, `lookup('Dialog')`, `lookup('PageLayout')`, `lookup('SplitPane')` all resolve, and the registry size matches the number of components authored in 04.2–04.5.
 - `pnpm lint` passes on `packages/ui-core`.
 - `pnpm format:check` passes on `packages/ui-core`.
 

@@ -1,7 +1,7 @@
 # Phase 05 — ui-ribbon · Substep 05.1 — Package scaffold
 
 **Status:** not started
-**Depends on:** 04.14
+**Depends on:** 04.6
 **Scope package:** `@starter/ui-ribbon`
 
 ## Goal

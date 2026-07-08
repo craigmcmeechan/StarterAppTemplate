@@ -1,7 +1,7 @@
 # Phase 09 — desktop · Substep 09.1 — Install Tauri CLI + scaffold Vite frontend + `src-tauri/` Rust crate
 
 **Status:** not started
-**Depends on:** 04.14, 05.6, 03.6, 01.6
+**Depends on:** 04.6, 05.6, 03.6, 01.6
 **Scope package:** `apps/desktop`
 
 ## Goal
