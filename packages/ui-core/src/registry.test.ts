@@ -13,30 +13,35 @@ import { registerAll } from './registry';
  * app's `import '@starter/ui-core'` repopulates the registry on each fresh
  * import. See the substep's variation trigger on `clearRegistry` + module
  * side effects.
+ *
+ * The six atoms (`Button`, `Icon`, `Input`, `Label`, `Badge`, `Text`) are
+ * registered; the 04.1 placeholder `Sample` atom is removed.
  */
 describe('ui-core registry self-registration', () => {
   beforeEach(() => {
     clearRegistry();
   });
 
-  it('registerAll() populates the registry with the Sample atom', () => {
+  it('registerAll() populates the registry with all six atoms', () => {
     registerAll();
-    expect(getRegistry().size).toBeGreaterThanOrEqual(1);
-    const entry = lookup('Sample');
-    expect(entry.spec.name).toBe('Sample');
-    expect(entry.spec.level).toBe('atom');
-    expect(entry.Component).toBeDefined();
+    expect(getRegistry().size).toBe(6);
+    for (const name of ['Button', 'Icon', 'Input', 'Label', 'Badge', 'Text']) {
+      const entry = lookup(name);
+      expect(entry.spec.name).toBe(name);
+      expect(entry.spec.level).toBe('atom');
+      expect(entry.Component).toBeDefined();
+    }
   });
 
-  it('lookup("Sample") throws before registerAll() runs (registry is cleared)', () => {
+  it('lookup("Button") throws before registerAll() runs (registry is cleared)', () => {
     expect(getRegistry().size).toBe(0);
-    expect(() => lookup('Sample')).toThrow(/Unknown component "Sample"/);
+    expect(() => lookup('Button')).toThrow(/Unknown component "Button"/);
   });
 
   it('registerAll() is idempotent (re-registering overwrites with a warning)', () => {
     registerAll();
     registerAll();
-    expect(getRegistry().size).toBe(1);
-    expect(lookup('Sample').spec.name).toBe('Sample');
+    expect(getRegistry().size).toBe(6);
+    expect(lookup('Button').spec.name).toBe('Button');
   });
 });

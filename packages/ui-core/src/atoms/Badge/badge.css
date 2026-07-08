@@ -1,0 +1,55 @@
+/*
+ * badge.css — styles for the Badge atom.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `color-mix()` over tokens).
+ * The only hard-coded value is the font-weight literal (700): the theme does
+ * not define `--font-weight-*` tokens, so a literal is unavoidable here — this
+ * is the documented exception (see the substep's variation triggers).
+ *
+ * Token mappings (the theme lacks dedicated per-tone badge tokens):
+ * - `--color-badge-neutral-bg` → `--color-muted`, `--color-badge-neutral-fg` → `--color-fg`
+ * - `--color-badge-info-fg` → `--color-primary` (tinted via `color-mix`)
+ * - `--color-badge-success-fg` → `--color-success` (tinted via `color-mix`)
+ * - `--color-badge-warning-fg` → `--color-warning` (tinted via `color-mix`)
+ * - `--color-badge-danger-fg` → `--color-danger` (tinted via `color-mix`)
+ * - `--radius-badge` → `--radius-sm`
+ * - `--font-size-xs` → derived from `--font-size-root` via `calc()` (0.6875)
+ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--font-size-root) * 0.6875);
+  /* font-weight: 700 — literal; the theme lacks a weight token. */
+  font-weight: 700;
+  line-height: 1;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.badge--neutral {
+  background-color: var(--color-muted);
+  color: var(--color-fg);
+}
+
+.badge--info {
+  background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  color: var(--color-primary);
+}
+
+.badge--success {
+  background-color: color-mix(in srgb, var(--color-success) 15%, transparent);
+  color: var(--color-success);
+}
+
+.badge--warning {
+  background-color: color-mix(in srgb, var(--color-warning) 15%, transparent);
+  color: var(--color-warning);
+}
+
+.badge--danger {
+  background-color: color-mix(in srgb, var(--color-danger) 15%, transparent);
+  color: var(--color-danger);
+}

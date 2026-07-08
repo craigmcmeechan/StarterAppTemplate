@@ -1,0 +1,54 @@
+/*
+ * input.css — styles for the Input atom.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `color-mix()`/`calc()` over
+ * tokens). No hard-coded colors/sizes/radii.
+ *
+ * Token mappings (the theme lacks dedicated tokens for these — see the
+ * substep's variation triggers):
+ * - `--radius-input` → `--radius-sm`
+ * - `--color-focus-ring` → `--color-primary` (focus outline)
+ * - `--color-required` (used elsewhere) → `--color-danger`
+ */
+
+.input {
+  font-size: var(--font-size-root);
+  line-height: var(--line-height);
+  color: var(--color-fg);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--color-fg) 50%, transparent);
+}
+
+.input--focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.input--invalid {
+  border-color: var(--color-danger);
+}
+
+.input--invalid:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+.input--disabled,
+.input:disabled {
+  background-color: var(--color-muted);
+  color: color-mix(in srgb, var(--color-fg) 60%, transparent);
+  cursor: not-allowed;
+}
+
+.input--readonly,
+.input:read-only {
+  background-color: var(--color-muted);
+}

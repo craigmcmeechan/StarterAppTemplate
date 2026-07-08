@@ -15,7 +15,12 @@
  */
 
 import { register } from '@starter/ui-renderer';
-import { Sample, sampleSpec } from './atoms/sample';
+import { Button, buttonSpec } from './atoms/Button';
+import { Icon, iconSpec } from './atoms/Icon';
+import { Input, inputSpec } from './atoms/Input';
+import { Label, labelSpec } from './atoms/Label';
+import { Badge, badgeSpec } from './atoms/Badge';
+import { Text, textSpec } from './atoms/Text';
 
 /**
  * Registers every `@starter/ui-core` component into `@starter/ui-renderer`'s
@@ -28,10 +33,14 @@ import { Sample, sampleSpec } from './atoms/sample';
  * this package during HMR/tests re-registers (overwriting with a `console.warn`
  * — see `@starter/ui-renderer`'s `register`), so registration is idempotent.
  *
- * Initially registers a single placeholder atom (`Sample`) to prove the
- * pattern. Substep 04.6 finalises this body with imports of every component
- * folder across atoms/molecules/organisms/templates.
+ * Currently registers the six atoms (`Button`, `Icon`, `Input`, `Label`,
+ * `Badge`, `Text`). Molecules/organisms/templates are added as those land.
  */
 export function registerAll(): void {
-  register(sampleSpec, Sample);
+  register(buttonSpec, Button);
+  register(iconSpec, Icon);
+  register(inputSpec, Input);
+  register(labelSpec, Label);
+  register(badgeSpec, Badge);
+  register(textSpec, Text);
 }

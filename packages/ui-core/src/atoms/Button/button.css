@@ -1,0 +1,90 @@
+/*
+ * button.css — styles for the Button atom.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `calc()` over tokens).
+ * No hard-coded colors/sizes/radii. Font sizes per size preset are derived
+ * from `--font-size-root` (the theme lacks per-step font-size tokens).
+ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--secondary {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  border-color: var(--color-border);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-fg);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-muted);
+}
+
+.btn--sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: calc(var(--font-size-root) * 0.8125);
+  border-radius: var(--radius-sm);
+}
+
+.btn--md {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-root);
+  border-radius: var(--radius-button);
+}
+
+.btn--lg {
+  padding: var(--space-3) var(--space-5);
+  font-size: calc(var(--font-size-root) * 1.125);
+  border-radius: var(--radius-md);
+}
+
+.btn--loading {
+  cursor: progress;
+}
+
+.btn__spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn--disabled,
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

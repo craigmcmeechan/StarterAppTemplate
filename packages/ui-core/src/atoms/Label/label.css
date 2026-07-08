@@ -1,0 +1,34 @@
+/*
+ * label.css — styles for the Label atom.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `calc()`/`color-mix()` over
+ * tokens). The only hard-coded values are the font-weight literals (500 /
+ * 700): the theme does not define `--font-weight-*` tokens, so a literal is
+ * unavoidable here — this is the documented exception (see the substep's
+ * variation triggers).
+ *
+ * Token mappings (the theme lacks dedicated tokens for these):
+ * - `--font-size-sm` → derived from `--font-size-root` via `calc()` (0.8125)
+ * - `--font-weight-medium` → literal `500` (no weight token exists)
+ * - `--color-required` → `--color-danger` (the `*` indicator color)
+ */
+
+.label {
+  display: inline-block;
+  color: var(--color-fg);
+  font-size: calc(var(--font-size-root) * 0.8125);
+  /* font-weight: 500 — literal; the theme lacks a weight token. */
+  font-weight: 500;
+  line-height: var(--line-height);
+}
+
+.label--required {
+  /* marker class for hook styling; no visual rule by default */
+}
+
+.label__required {
+  margin-left: var(--space-1);
+  color: var(--color-danger);
+  /* font-weight: 700 — literal; the theme lacks a weight token. */
+  font-weight: 700;
+}

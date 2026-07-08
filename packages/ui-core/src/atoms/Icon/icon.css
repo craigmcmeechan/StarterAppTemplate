@@ -1,0 +1,30 @@
+/*
+ * icon.css — styles for the Icon atom.
+ *
+ * Sizes are derived from spacing tokens (`--space-3`/`--space-4`/`--space-5`)
+ * because the theme does not define `--icon-size-*` tokens (see the substep's
+ * variation trigger). Color is `currentColor` so the icon inherits the
+ * surrounding text color (the semantic foreground token `--color-fg` is the
+ * intended default context).
+ */
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  color: currentColor;
+}
+
+.icon--sm {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+.icon--md {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.icon--lg {
+  width: var(--space-5);
+  height: var(--space-5);
+}

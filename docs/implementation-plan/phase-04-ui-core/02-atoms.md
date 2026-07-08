@@ -1,6 +1,6 @@
 # Phase 04 — ui-core · Substep 04.2 — Atoms: `Button`, `Icon`, `Input`, `Label`, `Badge`, `Text`
 
-**Status:** not started
+**Status:** done
 **Depends on:** 04.1
 **Scope package:** `@starter/ui-core`
 

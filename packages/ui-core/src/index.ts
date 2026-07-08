@@ -4,13 +4,13 @@
  * SELF-REGISTRATION INVARIANT: importing this package populates
  * `@starter/ui-renderer`'s registry. The side-effect import of `./registry`
  * below runs {@link registerAll} at module load time, registering every
- * component this package exports (currently the `Sample` atom; 04.6 expands
- * to all atoms/molecules/organisms/templates). Apps `import '@starter/ui-core'`
- * once to populate the registry, then render with `<SchemaUI spec={pageSpec} />`.
+ * component this package exports. Apps `import '@starter/ui-core'` once to
+ * populate the registry, then render with `<SchemaUI spec={pageSpec} />`.
  *
  * Public surface:
  * - {@link registerAll} (re-exported for explicit/programmatic registration).
- * - `Sample`, `sampleSpec` (the placeholder atom; replaced as real atoms land).
+ * - The six atoms and their specs: `Button`, `Icon`, `Input`, `Label`,
+ *   `Badge`, `Text` (each with its props type and `*Spec`).
  *
  * See `docs/schema-driven-ui.md` for the full flow and `docs/ui-library.md`
  * for the per-component folder pattern.
@@ -19,4 +19,22 @@
 import './registry';
 
 export { registerAll } from './registry';
-export { Sample, type SampleProps, sampleSpec } from './atoms/sample';
+export {
+  Button,
+  type ButtonProps,
+  type ButtonVariant,
+  type ButtonSize,
+  buttonSpec,
+} from './atoms/Button';
+export { Icon, type IconProps, type IconName, type IconSize, iconSpec } from './atoms/Icon';
+export { Input, type InputProps, inputSpec } from './atoms/Input';
+export { Label, type LabelProps, labelSpec } from './atoms/Label';
+export { Badge, type BadgeProps, type BadgeTone, badgeSpec } from './atoms/Badge';
+export {
+  Text,
+  type TextProps,
+  type TextVariant,
+  type TextElement,
+  type TextAlign,
+  textSpec,
+} from './atoms/Text';

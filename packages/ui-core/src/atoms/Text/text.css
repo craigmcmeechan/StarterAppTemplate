@@ -1,0 +1,74 @@
+/*
+ * text.css — styles for the Text atom.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `calc()`/`color-mix()` over
+ * tokens). The only hard-coded values are the font-weight literals
+ * (400 / 500 / 700): the theme does not define `--font-weight-*` tokens, so a
+ * literal is unavoidable here — this is the documented exception (see the
+ * substep's variation triggers). Heading/display line-heights are derived from
+ * `--line-height` via `calc()` (×0.8 for tighter large-text leading).
+ *
+ * Token mappings (the theme lacks dedicated per-variant font tokens):
+ * - `--font-size-caption|body|subtitle|title|heading|display` → derived from
+ *   `--font-size-root` via `calc()` (factors: 0.8125 / 1 / 1.125 / 1.25 / 1.5 / 2)
+ * - `--font-weight-regular|medium|bold` → literals 400 / 500 / 700
+ * - `--color-fg-muted` (caption) → `color-mix()` over `--color-fg` (70%)
+ */
+
+.text {
+  margin: 0;
+  color: var(--color-fg);
+  line-height: var(--line-height);
+  font-family: inherit;
+}
+
+.text--caption {
+  font-size: calc(var(--font-size-root) * 0.8125);
+  /* font-weight: 400 — literal; the theme lacks a weight token. */
+  font-weight: 400;
+  color: color-mix(in srgb, var(--color-fg) 70%, transparent);
+}
+
+.text--body {
+  font-size: var(--font-size-root);
+  /* font-weight: 400 — literal; the theme lacks a weight token. */
+  font-weight: 400;
+}
+
+.text--subtitle {
+  font-size: calc(var(--font-size-root) * 1.125);
+  /* font-weight: 500 — literal; the theme lacks a weight token. */
+  font-weight: 500;
+}
+
+.text--title {
+  font-size: calc(var(--font-size-root) * 1.25);
+  /* font-weight: 500 — literal; the theme lacks a weight token. */
+  font-weight: 500;
+}
+
+.text--heading {
+  font-size: calc(var(--font-size-root) * 1.5);
+  /* font-weight: 700 — literal; the theme lacks a weight token. */
+  font-weight: 700;
+  line-height: calc(var(--line-height) * 0.8);
+}
+
+.text--display {
+  font-size: calc(var(--font-size-root) * 2);
+  /* font-weight: 700 — literal; the theme lacks a weight token. */
+  font-weight: 700;
+  line-height: calc(var(--line-height) * 0.8);
+}
+
+.text--left {
+  text-align: left;
+}
+
+.text--center {
+  text-align: center;
+}
+
+.text--right {
+  text-align: right;
+}
