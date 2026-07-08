@@ -9,7 +9,27 @@
  * `dependencies` contains only `@starter/ui-spec`; `peerDependencies` contains
  * only `react`/`react-dom`.
  *
- * Placeholder barrel for the 03.1 scaffold — real exports (`registry`,
- * `<SchemaUI>`, `render-node`, `handlers`) land in 03.2–03.6.
+ * Public surface:
+ * - Registry: {@link register}, {@link lookup}, {@link validate},
+ *   {@link clearRegistry}, {@link getRegistry}, {@link RegistryEntry}.
+ * - Renderer: {@link renderNode} (the per-node recursive renderer).
+ * - Handlers: {@link resolveEventHandlers}, {@link HandlerContext} (declarative
+ *   event-handler resolution).
+ * - Component: {@link SchemaUI}, {@link SchemaUIProps} (the top-level
+ *   `<SchemaUI spec registry context />` component).
  */
-export {};
+
+export {
+  clearRegistry,
+  getRegistry,
+  lookup,
+  register,
+  validate,
+  type RegistryEntry,
+} from './registry';
+
+export { renderNode } from './render-node';
+
+export { resolveEventHandlers, type HandlerContext } from './handlers';
+
+export { SchemaUI, type SchemaUIProps } from './SchemaUI';
