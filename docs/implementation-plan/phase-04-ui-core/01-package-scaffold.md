@@ -1,6 +1,6 @@
 # Phase 04 — ui-core · Substep 04.1 — Package scaffold + registry self-registration pattern
 
-**Status:** not started
+**Status:** done
 **Depends on:** 03.6, 01.6, 02.5
 **Scope package:** `@starter/ui-core`
 
