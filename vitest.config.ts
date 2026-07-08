@@ -14,11 +14,10 @@ export default defineConfig({
     passWithNoTests: true,
     include: ['**/*.test.{ts,tsx}'],
     exclude: [
-      'node_modules',
-      'dist',
+      '**/node_modules/**',
       '**/dist/**',
       '**/target/**',
-      'storybook-static',
+      '**/storybook-static/**',
       '**/.vitest-cache/**',
     ],
     coverage: {

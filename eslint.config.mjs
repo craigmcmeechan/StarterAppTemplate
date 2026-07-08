@@ -68,9 +68,17 @@ export default [
     ...c,
     name: `starter-app-template/apps-desktop${c.name ? ':' + c.name : ''}`,
   })),
+  ...scopePreset(reactLibrary, 'packages/theme').map((c) => ({
+    ...c,
+    name: `starter-app-template/theme${c.name ? ':' + c.name : ''}`,
+  })),
   ...scopePreset(reactLibrary, 'packages/ui-core').map((c) => ({
     ...c,
     name: `starter-app-template/ui-core${c.name ? ':' + c.name : ''}`,
+  })),
+  ...scopePreset(reactLibrary, 'packages/ui-renderer').map((c) => ({
+    ...c,
+    name: `starter-app-template/ui-renderer${c.name ? ':' + c.name : ''}`,
   })),
   ...scopePreset(reactLibrary, 'packages/ui-ribbon').map((c) => ({
     ...c,

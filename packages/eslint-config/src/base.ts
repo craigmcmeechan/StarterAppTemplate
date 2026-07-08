@@ -18,6 +18,23 @@ import type { Linter } from 'eslint';
  */
 const baseConfig: Linter.Config[] = [
   {
+    name: '@starter/eslint-config/base/ignores',
+    // Global ignores inherited by every preset consumer (including per-package
+    // `eslint .` runs, which — unlike the root config — do not pick up the
+    // root `ignores`). Without this, a package's own `pnpm --filter <pkg> lint`
+    // would lint its built `dist/` output (CJS `var`/`prefer-const` violations).
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      '**/coverage/**',
+      '**/.turbo/**',
+      '**/.vitest-cache/**',
+      '**/storybook-static/**',
+      '**/.next/**',
+      '**/target/**',
+    ],
+  },
+  {
     name: '@starter/eslint-config/base/setup',
     languageOptions: {
       parser: tseslint.parser,

@@ -1,6 +1,6 @@
 # Phase 01 — Theme · Substep 01.1 — Package scaffold
 
-**Status:** not started
+**Status:** varied
 **Depends on:** 00.8
 **Scope package:** `@starter/theme`
 
