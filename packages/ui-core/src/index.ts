@@ -11,6 +11,8 @@
  * - {@link registerAll} (re-exported for explicit/programmatic registration).
  * - The six atoms and their specs: `Button`, `Icon`, `Input`, `Label`,
  *   `Badge`, `Text` (each with its props type and `*Spec`).
+ * - The two molecules and their specs: `FormField`, `MenuItem` (each with its
+ *   props type and `*Spec`).
  *
  * See `docs/schema-driven-ui.md` for the full flow and `docs/ui-library.md`
  * for the per-component folder pattern.
@@ -38,3 +40,10 @@ export {
   type TextAlign,
   textSpec,
 } from './atoms/Text';
+export {
+  FormField,
+  type FormFieldProps,
+  type FormFieldType,
+  formFieldSpec,
+} from './molecules/FormField';
+export { MenuItem, type MenuItemProps, menuItemSpec } from './molecules/MenuItem';

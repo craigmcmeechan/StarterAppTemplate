@@ -1,0 +1,37 @@
+/*
+ * form-field.css — styles for the FormField molecule.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `color-mix()` over tokens).
+ * No hard-coded colors/sizes/radii.
+ *
+ * Token mappings (the theme lacks dedicated tokens for these — see the
+ * substep's variation triggers):
+ * - `--color-fg-muted` (hint text) → `color-mix()` over `--color-fg` (70%),
+ *   matching the 04.2 Text atom's caption variant pattern. The token actually
+ *   consumed is `--color-fg`, so `themeKeys` lists `color.fg` (not
+ *   `color.fg.muted`).
+ * - `--color-danger` (error text) → exists in the theme; used directly.
+ */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.form-field__error {
+  color: var(--color-danger);
+  font-size: calc(var(--font-size-root) * 0.8125);
+  /* font-weight: 500 — literal; the theme lacks a weight token. */
+  font-weight: 500;
+  line-height: var(--line-height);
+}
+
+.form-field__hint {
+  color: color-mix(in srgb, var(--color-fg) 70%, transparent);
+  font-size: calc(var(--font-size-root) * 0.8125);
+  /* font-weight: 400 — literal; the theme lacks a weight token. */
+  font-weight: 400;
+  line-height: var(--line-height);
+}

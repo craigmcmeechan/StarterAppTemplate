@@ -1,0 +1,73 @@
+/*
+ * menu-item.css — styles for the MenuItem molecule.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `color-mix()` over tokens).
+ * No hard-coded colors/sizes/radii. The only hard-coded values are the
+ * font-weight literals (400 / 500): the theme does not define `--font-weight-*`
+ * tokens, so a literal is unavoidable here — this is the documented exception
+ * (see the substep's variation triggers).
+ *
+ * Token mappings (the theme lacks dedicated tokens for these — see the
+ * substep's variation triggers):
+ * - `--color-bg-hover` → `var(--color-muted)` (the 04.2 Button ghost hover
+ *   pattern). `themeKeys` lists `color.muted` (not `color.bg.hover`).
+ * - `--radius-menu-item` → `var(--radius-sm)`. `themeKeys` lists `radius.sm`
+ *   (not `radius.menu.item`).
+ * - `--color-fg-muted` (shortcut text) → `color-mix()` over `--color-fg` (70%),
+ *   matching the 04.2 Text caption pattern. `themeKeys` lists `color.fg` (not
+ *   `color.fg.muted`).
+ */
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-fg);
+  font-size: var(--font-size-root);
+  /* font-weight: 400 — literal; the theme lacks a weight token. */
+  font-weight: 400;
+  line-height: var(--line-height);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.menu-item:hover {
+  background-color: var(--color-muted);
+}
+
+.menu-item--active {
+  /* font-weight: 500 — literal; the theme lacks a weight token. */
+  font-weight: 500;
+  background-color: var(--color-muted);
+}
+
+.menu-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.menu-item--disabled,
+.menu-item:disabled {
+  color: color-mix(in srgb, var(--color-fg) 60%, transparent);
+  cursor: not-allowed;
+}
+
+.menu-item--disabled:hover,
+.menu-item:disabled:hover {
+  background-color: transparent;
+}
+
+.menu-item__shortcut {
+  margin-left: auto;
+  color: color-mix(in srgb, var(--color-fg) 70%, transparent);
+  /* font-weight: 400 — literal; the theme lacks a weight token. */
+  font-weight: 400;
+}
