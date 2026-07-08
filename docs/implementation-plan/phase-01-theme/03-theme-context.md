@@ -1,6 +1,6 @@
 # Phase 01 — Theme · Substep 01.3 — Theme context + `useTheme()` hook
 
-**Status:** not started
+**Status:** done
 **Depends on:** 01.2
 **Scope package:** `@starter/theme`
 
