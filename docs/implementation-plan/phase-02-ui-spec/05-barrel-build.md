@@ -1,6 +1,6 @@
 # Phase 02 — ui-spec · Substep 02.5 — Barrel `index.ts` + build + typecheck
 
-**Status:** not started
+**Status:** done
 **Depends on:** 02.4
 **Scope package:** `@starter/ui-spec`
 
