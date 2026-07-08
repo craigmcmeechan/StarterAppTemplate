@@ -1,6 +1,6 @@
 # Phase 03 — ui-renderer · Substep 03.4 — Declarative event-handler resolution
 
-**Status:** not started
+**Status:** done
 **Depends on:** 03.3
 **Scope package:** `@starter/ui-renderer`
 
