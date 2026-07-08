@@ -1,6 +1,6 @@
 # Phase 02 — ui-spec · Substep 02.2 — `ComponentSpec` Zod schema + `defineComponentSpec()`
 
-**Status:** not started
+**Status:** done
 **Depends on:** 02.1
 **Scope package:** `@starter/ui-spec`
 
