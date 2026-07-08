@@ -8,14 +8,14 @@
 
 ## Substeps
 
-| Substep                          | Title                                                                                                     | Status      |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------- |
-| [04.1](./01-package-scaffold.md) | Package scaffold + registry self-registration pattern                                                     | not started |
-| [04.2](./02-atoms.md)            | Atoms: `Button`, `Icon`, `Input`, `Label`, `Badge`, `Text` (six atoms, one dispatch)                      | not started |
-| [04.3](./03-molecules.md)        | Molecules: `FormField` (composes `Label` + `Input` + error text), `MenuItem` (composes `Icon` + `Text`)   | not started |
-| [04.4](./04-organisms.md)        | Organisms: `Card` (header/body/footer slots), `Dialog` (modal; `open`/`onClose`; focus trap; a11y)        | not started |
-| [04.5](./05-templates.md)        | Templates: `PageLayout` (header/main/aside/footer slots), `SplitPane` (resizable two-pane; `start`/`end`) | not started |
-| [04.6](./06-barrel-build.md)     | Barrel `src/index.ts` (imports all components → self-register) + build + full vitest + registry assertion | not started |
+| Substep                          | Title                                                                                                     | Status |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------- | ------ |
+| [04.1](./01-package-scaffold.md) | Package scaffold + registry self-registration pattern                                                     | done   |
+| [04.2](./02-atoms.md)            | Atoms: `Button`, `Icon`, `Input`, `Label`, `Badge`, `Text` (six atoms, one dispatch)                      | done   |
+| [04.3](./03-molecules.md)        | Molecules: `FormField` (composes `Label` + `Input` + error text), `MenuItem` (composes `Icon` + `Text`)   | done   |
+| [04.4](./04-organisms.md)        | Organisms: `Card` (header/body/footer slots), `Dialog` (modal; `open`/`onClose`; focus trap; a11y)        | done   |
+| [04.5](./05-templates.md)        | Templates: `PageLayout` (header/main/aside/footer slots), `SplitPane` (resizable two-pane; `start`/`end`) | done   |
+| [04.6](./06-barrel-build.md)     | Barrel `src/index.ts` (imports all components → self-register) + build + full vitest + registry assertion | done   |
 
 ## Phase test plan (run after 04.6)
 
