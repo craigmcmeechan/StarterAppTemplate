@@ -1,7 +1,6 @@
 {
   "extends": "./web.json",
   "compilerOptions": {
-    "declaration": true,
-    "composite": true
+    "declaration": true
   }
 }

@@ -9,6 +9,7 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./index.css": "./dist/index.css",
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css"
   },

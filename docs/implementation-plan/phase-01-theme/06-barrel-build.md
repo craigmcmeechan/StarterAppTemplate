@@ -1,6 +1,6 @@
 # Phase 01 — Theme · Substep 01.6 — Barrel `index.ts` + build + typecheck
 
-**Status:** not started
+**Status:** varied
 **Depends on:** 01.5
 **Scope package:** `@starter/theme`
 
