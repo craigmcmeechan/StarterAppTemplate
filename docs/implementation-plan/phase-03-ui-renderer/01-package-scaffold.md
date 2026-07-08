@@ -10,10 +10,10 @@ Scaffold the `@starter/ui-renderer` package at `packages/ui-renderer`: a `packag
 
 ## Files
 
-- `packages/ui-renderer/package.json` — `name: "@starter/ui-renderer"`, `private: true`, `version: "0.0.0"`, `type: "module"`, `exports` map (`.` → dist ESM/CJS + types), `main`/`module`/`types`, scripts `build`, `dev`, `test`, `lint`, `typecheck`, `format:check`. `dependencies`: `@starter/ui-spec` (`workspace:*`). `peerDependencies`: `react`, `react-dom`. `devDependencies`: `@testing-library/react`, `@testing-library/jest-dom`, `vitest`, `jsdom`, `tsup`, `typescript`, `@testing-library/user-event` (optional), `@starter/tsconfig`, `@starter/eslint-config`, plus `react`/`react-dom` (for tests).
+- `packages/ui-renderer/package.json` — `name: "@starter/ui-renderer"`, `private: true`, `version: "0.0.0"`, `type: "module"`, `exports` map (`.` → dist ESM/CJS + types), `main`/`module`/`types`, scripts `build`, `dev`, `test`, `lint`, `typecheck`, `format:check`. `dependencies`: `@starter/ui-spec` (`workspace:*`). `peerDependencies`: `react`, `react-dom`. `devDependencies`: `@testing-library/react`, `@testing-library/jest-dom`, `vitest`, `jsdom`, `tsup`, `typescript`, `@testing-library/user-event` (optional), `@starter/tsconfig`, `@starter/eslint-config`, `react`/`react-dom` (for tests), `@types/react`/`@types/react-dom` `^19` (PV-005 — required for JSX typecheck), and `zod` (PV-009 — satisfies `@starter/ui-spec`'s `zod ^3.23.8` peerDependency; the registry `validate` runs Zod schemas and tests build `z.object(...)`).
 - `packages/ui-renderer/tsconfig.json` — extends `@starter/tsconfig/react-library.json`; `include: ["src"]`, `outDir: dist`.
 - `packages/ui-renderer/tsup.config.ts` — entry `src/index.ts`, format `['esm', 'cjs']`, `dts: true`, `clean: true`, `treeshake: true`; `external: ['react', 'react-dom', '@starter/ui-spec']`.
-- `packages/ui-renderer/vitest.config.ts` — extends/references the root Vitest base; `environment: 'jsdom'`; `setupFiles` registering `@testing-library/jest-dom`; `include: ['src/**/*.test.{ts,tsx}']`.
+- `packages/ui-renderer/vitest.config.ts` — **standalone** (do NOT `extends` the root Vitest base — Vitest 4 merges `include` on extend, leaking the base's broad glob into nested `node_modules`; this is the established PV-005 pattern used by `@starter/theme` and `@starter/ui-spec`). Re-declare the needed fields directly: `environment: 'jsdom'`, `globals: true`, `setupFiles` registering `@testing-library/jest-dom` (e.g. a `src/test-setup.ts` that does `import '@testing-library/jest-dom'`), `include: ['src/**/*.test.{ts,tsx}']`, `passWithNoTests: true`, and the standard `exclude` (`**/node_modules/**`, `**/dist/**`, etc.).
 - `packages/ui-renderer/eslint.config.mjs` — extends `@starter/eslint-config` (react-library flat preset).
 - `packages/ui-renderer/src/index.ts` — empty barrel placeholder (`export {};`) so the build is non-empty.
 - `packages/ui-renderer/.gitignore` — ignores `dist/`, `node_modules/`.
@@ -39,14 +39,19 @@ Scope (do ONLY this):
    - dependencies: "@starter/ui-spec": "workspace:*".
    - peerDependencies: react, react-dom (peer versions matching the rest of the monorepo).
    - devDependencies: @testing-library/react, @testing-library/jest-dom, @testing-library/user-event,
-     vitest, jsdom, tsup, typescript, react, react-dom, @starter/tsconfig, @starter/eslint-config.
+     vitest, jsdom, tsup, typescript, react, react-dom, @types/react, @types/react-dom (PV-005 — JSX
+     typecheck), zod (PV-009 — satisfies @starter/ui-spec's zod peerDep; tests build z.object(...) and
+     registry validate runs Zod schemas), @starter/tsconfig, @starter/eslint-config.
 2. Create packages/ui-renderer/tsconfig.json extending @starter/tsconfig/react-library.json,
    include ["src"], outDir "dist".
 3. Create packages/ui-renderer/tsup.config.ts: entry src/index.ts, format ['esm','cjs'], dts true,
    clean true, treeshake true, external ['react','react-dom','@starter/ui-spec'].
-4. Create packages/ui-renderer/vitest.config.ts referencing the root Vitest base; environment 'jsdom';
-   setupFiles registering '@testing-library/jest-dom' (e.g. import '@testing-library/jest-dom');
-   include ['src/**/*.test.{ts,tsx}'].
+4. Create packages/ui-renderer/vitest.config.ts as a STANDALONE config (do NOT `extends` the root base —
+   Vitest 4 merges `include` on extend and would leak the base's broad glob into nested node_modules,
+   matching the PV-005 issue hit by @starter/theme/@starter/ui-spec). Re-declare the fields directly:
+   environment 'jsdom', globals true, passWithNoTests true, setupFiles ['./src/test-setup.ts']
+   (create src/test-setup.ts that does `import '@testing-library/jest-dom'`), include ['src/**/*.test.{ts,tsx}'],
+   and exclude the standard paths.
 5. Create packages/ui-renderer/eslint.config.mjs extending @starter/eslint-config (react-library preset).
 6. Create packages/ui-renderer/src/index.ts as an empty barrel: `export {};`.
 7. Create packages/ui-renderer/.gitignore ignoring dist/ and node_modules/.
