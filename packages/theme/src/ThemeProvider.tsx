@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ThemeContext, type ThemeContextValue } from './theme-context';
+import { getThemes } from './themes';
 
 /** Default `storageKey` used when none is provided. */
 const DEFAULT_STORAGE_KEY = 'starter-theme';
-
-/** Default `themes` list used until 01.5 wires the registry. */
-const DEFAULT_THEMES: readonly string[] = ['light', 'dark'];
 
 /** Default `defaultTheme` used when none is provided. */
 const DEFAULT_THEME = 'light';
@@ -95,8 +93,9 @@ export interface ThemeProviderProps {
   readonly root?: HTMLElement | (() => HTMLElement | null);
   /**
    * Read-only list of valid theme names. Stored values and `setTheme` calls
-   * that are not in this list are ignored. Defaults to `['light', 'dark']`
-   * until 01.5 wires the theme registry.
+   * that are not in this list are ignored. When omitted, the list is sourced
+   * from the theme registry (`getThemes()`), so registered custom themes
+   * appear in `useTheme().themes`.
    */
   readonly themes?: readonly string[];
   /** Children rendered inside the theme context provider. */
@@ -123,10 +122,16 @@ export function ThemeProvider({
   defaultTheme,
   storageKey = DEFAULT_STORAGE_KEY,
   root = () => (typeof document === 'undefined' ? null : document.documentElement),
-  themes = DEFAULT_THEMES,
+  themes,
   children,
 }: ThemeProviderProps): ReactNode {
-  const themesList = useMemo(() => themes, [themes]);
+  // When no `themes` prop is provided, snapshot the registry once (stable ref)
+  // so the context memos don't churn on every render. `getThemes()` returns a
+  // fresh array each call, so it must be called inside the memo — never as a
+  // destructuring default, which would create a new array ref every render.
+  // When the `themes` prop IS provided, it wins for both the list and
+  // validation (preserving 01.4 custom-`themes` behavior).
+  const themesList = useMemo(() => themes ?? getThemes(), [themes]);
 
   const [theme, setThemeState] = useState<string>(() => {
     const stored = readStoredTheme(storageKey);

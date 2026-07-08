@@ -1,6 +1,6 @@
 # Phase 01 — Theme · Substep 01.5 — Themes registry (light/dark + custom API)
 
-**Status:** not started
+**Status:** done
 **Depends on:** 01.4
 **Scope package:** `@starter/theme`
 
