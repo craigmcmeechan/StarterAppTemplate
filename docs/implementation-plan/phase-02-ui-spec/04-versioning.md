@@ -1,6 +1,6 @@
 # Phase 02 — ui-spec · Substep 02.4 — Spec versioning helpers
 
-**Status:** not started
+**Status:** done
 **Depends on:** 02.3
 **Scope package:** `@starter/ui-spec`
 
