@@ -1,0 +1,53 @@
+/*
+ * card.css — styles for the Card organism.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `calc()` over tokens).
+ * No hard-coded colors/sizes/radii. The only literal values are the max-width
+ * `rem` figures below: the theme defines NO `--maxwidth-*` tokens, so the four
+ * size classes use literal `rem`/`%` values — the documented exception (a
+ * layout constraint, not a design token the theme carries; see the substep's
+ * variation triggers).
+ *
+ * Token mappings (the theme lacks dedicated tokens for these — see the
+ * substep's variation triggers):
+ * - `--color-shadow` (card shadow) → `var(--shadow-md)` (the theme has
+ *   `--shadow-sm/md/lg`). `themeKeys` lists `shadow.md` (not `color.shadow`).
+ * - `--radius-card` → `var(--radius-lg)` (the theme has `--radius-sm/md/lg`).
+ *   `themeKeys` lists `radius.lg` (not `radius.card`).
+ * - `--maxwidth-card-sm/md/lg` → literal rem values (no theme token). Listed
+ *   in `themeKeys` as `maxwidth.card.sm/md/lg` to document the conceptual sizes.
+ */
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-4);
+}
+
+.card__header {
+  margin-bottom: var(--space-4);
+}
+
+.card__footer {
+  margin-top: var(--space-4);
+}
+
+/* Max-width size classes. The theme lacks max-width tokens; these are literal
+   rem/% values (the documented exception). `full` is fluid. */
+.card--sm {
+  max-width: 24rem;
+}
+
+.card--md {
+  max-width: 36rem;
+}
+
+.card--lg {
+  max-width: 48rem;
+}
+
+.card--full {
+  max-width: 100%;
+}

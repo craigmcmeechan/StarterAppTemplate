@@ -1,0 +1,56 @@
+/*
+ * dialog.css — styles for the Dialog organism.
+ *
+ * Consumes only theme tokens via `var(--token)` (or `color-mix()` over tokens).
+ * No hard-coded colors/sizes/radii.
+ *
+ * Token mappings (the theme lacks dedicated tokens for these — see the
+ * substep's variation triggers):
+ * - `--color-overlay` (scrim) → `color-mix(in srgb, var(--color-fg) 45%,
+ *   transparent)` — a dark translucent scrim that works in light + dark (the
+ *   04.2 `color-mix` pattern). `themeKeys` lists `color.fg` (NOT `color.overlay`).
+ * - `--color-shadow` (panel shadow) → `var(--shadow-lg)` (the theme has
+ *   `--shadow-sm/md/lg`). `themeKeys` lists `shadow.lg` (NOT `color.shadow`).
+ * - `--radius-dialog` → `var(--radius-lg)` (the theme has `--radius-sm/md/lg`).
+ *   `themeKeys` lists `radius.lg` (NOT `radius.dialog`).
+ * - `--z-dialog` → `var(--z-modal)` (the closest z-index token). `themeKeys`
+ *   lists `z.modal` (NOT `z.dialog`).
+ */
+
+.dialog__overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background-color: color-mix(in srgb, var(--color-fg) 45%, transparent);
+  z-index: var(--z-modal);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: calc(100vw - 2 * var(--space-4));
+  max-height: calc(100vh - 2 * var(--space-4));
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-fg);
+  /* The panel is the focus-trap boundary; tabindex=-1 makes it programmatically
+     focusable. `outline: none` hides the ring on programmatic focus — keyboard
+     users tab to inner focusable elements which carry their own focus styles. */
+  outline: none;
+}
+
+.dialog__body {
+  overflow: auto;
+}
+
+.dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+}

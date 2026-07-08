@@ -13,6 +13,8 @@
  *   `Badge`, `Text` (each with its props type and `*Spec`).
  * - The two molecules and their specs: `FormField`, `MenuItem` (each with its
  *   props type and `*Spec`).
+ * - The two organisms and their specs: `Card`, `Dialog` (each with its props
+ *   type and `*Spec`).
  *
  * See `docs/schema-driven-ui.md` for the full flow and `docs/ui-library.md`
  * for the per-component folder pattern.
@@ -47,3 +49,5 @@ export {
   formFieldSpec,
 } from './molecules/FormField';
 export { MenuItem, type MenuItemProps, menuItemSpec } from './molecules/MenuItem';
+export { Card, type CardProps, type CardWidth, cardSpec } from './organisms/Card';
+export { Dialog, type DialogProps, dialogSpec } from './organisms/Dialog';

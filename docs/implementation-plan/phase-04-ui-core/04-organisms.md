@@ -1,6 +1,6 @@
 # Phase 04 — ui-core · Substep 04.4 — Organisms: `Card`, `Dialog`
 
-**Status:** not started
+**Status:** done
 **Depends on:** 04.2
 **Scope package:** `@starter/ui-core`
 

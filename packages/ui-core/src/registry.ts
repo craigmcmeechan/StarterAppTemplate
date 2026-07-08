@@ -23,6 +23,8 @@ import { Badge, badgeSpec } from './atoms/Badge';
 import { Text, textSpec } from './atoms/Text';
 import { FormField, formFieldSpec } from './molecules/FormField';
 import { MenuItem, menuItemSpec } from './molecules/MenuItem';
+import { Card, cardSpec } from './organisms/Card';
+import { Dialog, dialogSpec } from './organisms/Dialog';
 
 /**
  * Registers every `@starter/ui-core` component into `@starter/ui-renderer`'s
@@ -36,8 +38,8 @@ import { MenuItem, menuItemSpec } from './molecules/MenuItem';
  * — see `@starter/ui-renderer`'s `register`), so registration is idempotent.
  *
  * Currently registers the six atoms (`Button`, `Icon`, `Input`, `Label`,
- * `Badge`, `Text`) and the two molecules (`FormField`, `MenuItem`).
- * Organisms/templates are added as those land.
+ * `Badge`, `Text`), the two molecules (`FormField`, `MenuItem`), and the two
+ * organisms (`Card`, `Dialog`). Templates are added as those land.
  */
 export function registerAll(): void {
   register(buttonSpec, Button);
@@ -48,4 +50,6 @@ export function registerAll(): void {
   register(textSpec, Text);
   register(formFieldSpec, FormField);
   register(menuItemSpec, MenuItem);
+  register(cardSpec, Card);
+  register(dialogSpec, Dialog);
 }
