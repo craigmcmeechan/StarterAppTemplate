@@ -1,6 +1,6 @@
 # Phase 01 — Theme · Substep 01.4 — `ThemeProvider` (data-theme + persistence)
 
-**Status:** not started
+**Status:** varied
 **Depends on:** 01.3
 **Scope package:** `@starter/theme`
 
