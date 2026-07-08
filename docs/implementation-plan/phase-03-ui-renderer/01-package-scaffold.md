@@ -1,6 +1,6 @@
 # Phase 03 — ui-renderer · Substep 03.1 — Package scaffold
 
-**Status:** not started
+**Status:** done
 **Depends on:** 02.5
 **Scope package:** `@starter/ui-renderer`
 
